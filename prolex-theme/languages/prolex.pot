@@ -1,0 +1,12 @@
+# Copyright (C) 2026 Themes Plugin
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Themes Plugin Pixel Perfect 2.8.0\n"
+"Report-Msgid-Bugs-To: https://themesplugin.net\n"
+"Last-Translator: Themes Plugin <hello@themesplugin.net>\n"
+"Language-Team: Themes Plugin\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: prolex\n"

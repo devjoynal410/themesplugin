@@ -1,0 +1,110 @@
+name: Deploy Themes to WordPress
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      changelog:
+        description: 'Changelog (optional, default: commit message)'
+        required: false
+        default: ''
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── Read versions from style.css ─────────────────────────────────────
+      - name: Read versions
+        id: ver
+        run: |
+          PARENT=$(grep -i "^Version:" prolex-theme/style.css | head -1 \
+            | sed 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          CHILD=$(grep -i "^Version:" prolex-child/style.css | head -1 \
+            | sed 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          echo "parent=$PARENT" >> $GITHUB_OUTPUT
+          echo "child=$CHILD"   >> $GITHUB_OUTPUT
+          echo "Parent version : $PARENT"
+          echo "Child version  : $CHILD"
+
+      # ── Changelog: manual input → commit message ─────────────────────────
+      - name: Set changelog
+        id: log
+        run: |
+          MSG="${{ github.event.inputs.changelog }}"
+          if [ -z "$MSG" ]; then
+            MSG="${{ github.event.head_commit.message }}"
+          fi
+          # Strip multi-line to single line for curl -F
+          MSG=$(echo "$MSG" | head -1)
+          echo "msg=$MSG" >> $GITHUB_OUTPUT
+
+      # ── Build parent theme ZIP ───────────────────────────────────────────
+      - name: Zip parent theme
+        run: |
+          zip -r prolex-theme.zip prolex-theme/ \
+            -x "*.git*" \
+            -x "*/.github/*" \
+            -x "*/node_modules/*" \
+            -x "*/.DS_Store" \
+            -x "*/Thumbs.db" \
+            -x "*.zip"
+          echo "Parent ZIP size: $(du -h prolex-theme.zip | cut -f1)"
+
+      # ── Build child theme ZIP ────────────────────────────────────────────
+      - name: Zip child theme
+        run: |
+          zip -r prolex-child.zip prolex-child/ \
+            -x "*.git*" \
+            -x "*/.github/*" \
+            -x "*/node_modules/*" \
+            -x "*/.DS_Store" \
+            -x "*/Thumbs.db" \
+            -x "*.zip"
+          echo "Child ZIP size: $(du -h prolex-child.zip | cut -f1)"
+
+      # ── Upload parent theme ──────────────────────────────────────────────
+      - name: Upload parent theme
+        run: |
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -X POST "${{ secrets.WP_SITE_URL }}/wp-json/epbd/v1/release" \
+            -H "Authorization: Bearer ${{ secrets.WP_BEARER_TOKEN }}" \
+            -F "slug=prolex-theme" \
+            -F "version=${{ steps.ver.outputs.parent }}" \
+            -F "changelog=${{ steps.log.outputs.msg }}" \
+            -F "file=@prolex-theme.zip")
+          HTTP=$(echo "$RESPONSE" | tail -1)
+          BODY=$(echo "$RESPONSE" | head -n -1)
+          echo "Status : $HTTP"
+          echo "Response: $BODY"
+          [ "$HTTP" = "200" ] || { echo "Parent theme upload FAILED"; exit 1; }
+
+      # ── Upload child theme ───────────────────────────────────────────────
+      - name: Upload child theme
+        run: |
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -X POST "${{ secrets.WP_SITE_URL }}/wp-json/epbd/v1/release" \
+            -H "Authorization: Bearer ${{ secrets.WP_BEARER_TOKEN }}" \
+            -F "slug=prolex-child" \
+            -F "version=${{ steps.ver.outputs.child }}" \
+            -F "changelog=${{ steps.log.outputs.msg }}" \
+            -F "file=@prolex-child.zip")
+          HTTP=$(echo "$RESPONSE" | tail -1)
+          BODY=$(echo "$RESPONSE" | head -n -1)
+          echo "Status : $HTTP"
+          echo "Response: $BODY"
+          [ "$HTTP" = "200" ] || { echo "Child theme upload FAILED"; exit 1; }
+
+      # ── Summary ──────────────────────────────────────────────────────────
+      - name: Summary
+        run: |
+          echo "### Deployed successfully" >> $GITHUB_STEP_SUMMARY
+          echo "| Theme | Version |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|---------|" >> $GITHUB_STEP_SUMMARY
+          echo "| prolex-theme | ${{ steps.ver.outputs.parent }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| prolex-child | ${{ steps.ver.outputs.child }} |"  >> $GITHUB_STEP_SUMMARY
+          echo "| Manifest | ${{ secrets.WP_SITE_URL }}/wp-json/epbd/v1/manifest |" >> $GITHUB_STEP_SUMMARY

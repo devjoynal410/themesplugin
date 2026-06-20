@@ -1,0 +1,167 @@
+/* ════════════════════════════════════════════════════════════════════
+ * EPBD AI Chatbot — Fallback Style Map (v1.7.49)
+ * --------------------------------------------------------------------
+ * Defensive color contract that survives parent-theme / plugin
+ * overrides. Loaded LAST in the chatbot stack and uses an `html body`
+ * specificity prefix plus `!important` on every declaration so even
+ * aggressive `*` selectors with `!important` in the host theme cannot
+ * recolor the chatbox into an unreadable state.
+ *
+ * Scope is strictly the chatbox tree (#tp-aibot-fab and
+ * #tp-aibot-panel). Nothing else on the site is touched.
+ * ════════════════════════════════════════════════════════════════════ */
+
+/* ───── Light theme contract (default) ───── */
+html body #tp-aibot-panel{
+  background-color:#ffffff !important;
+  color:#0f172a !important;
+  border:1px solid #e2e8f0 !important;
+}
+html body #tp-aibot-panel *,
+html body #tp-aibot-panel *::before,
+html body #tp-aibot-panel *::after{
+  /* Inherit text color by default; bubbles/buttons re-assert their own
+     foreground below. Prevents `body * { color:#fff }` style rules from
+     bleeding into chat content. */
+  color:inherit;
+}
+
+/* Header strip */
+html body #tp-aibot-panel .tp-aibot-header,
+html body #tp-aibot-panel [class*="aibot-header"]{
+  background-color:#6366f1 !important;
+  color:#ffffff !important;
+}
+html body #tp-aibot-panel .tp-aibot-header *{
+  color:#ffffff !important;
+}
+
+/* Messages area */
+html body #tp-aibot-panel .tp-aibot-messages,
+html body #tp-aibot-panel [class*="aibot-messages"]{
+  background-color:#f8fafc !important;
+  color:#0f172a !important;
+}
+
+/* Bot bubble */
+html body #tp-aibot-panel .tp-aibot-msg,
+html body #tp-aibot-panel .tp-aibot-msg.is-bot{
+  background-color:#ffffff !important;
+  color:#0f172a !important;
+  border:1px solid #e2e8f0 !important;
+}
+/* User bubble */
+html body #tp-aibot-panel .tp-aibot-msg.is-user{
+  background-color:#6366f1 !important;
+  color:#ffffff !important;
+  border-color:#6366f1 !important;
+}
+html body #tp-aibot-panel .tp-aibot-msg.is-user *{
+  color:#ffffff !important;
+}
+
+/* Composer / input — re-assert v1.7.47 + v1.7.48 contract */
+html body #tp-aibot-panel textarea,
+html body #tp-aibot-panel input[type="text"],
+html body #tp-aibot-panel .tp-aibot-input,
+html body #tp-aibot-panel [contenteditable="true"]{
+  background-color:#ffffff !important;
+  color:#0f172a !important;
+  -webkit-text-fill-color:#0f172a !important;
+  caret-color:#0f172a !important;
+  border:1px solid #cbd5e1 !important;
+}
+
+/* Send button */
+html body #tp-aibot-panel #tp-aibot-send,
+html body #tp-aibot-panel [class*="aibot-send"]{
+  background-color:#6366f1 !important;
+  color:#ffffff !important;
+  border:0 !important;
+}
+html body #tp-aibot-panel #tp-aibot-send:hover{
+  background-color:#4f46e5 !important;
+}
+
+/* FAB launcher */
+html body #tp-aibot-fab{
+  background-color:#6366f1 !important;
+  color:#ffffff !important;
+  border:0 !important;
+}
+html body #tp-aibot-fab .tp-aibot-fab__logo{
+  filter:none !important;
+}
+
+/* Links inside bot replies — keep our linkify accent visible */
+html body #tp-aibot-panel a.epbd-aibot-link{
+  color:#2563eb !important;
+  text-decoration:underline !important;
+}
+
+/* ───── Dark theme contract ───── */
+@media (prefers-color-scheme: dark){
+  html body #tp-aibot-panel{
+    background-color:#0b1220 !important;
+    color:#f1f5f9 !important;
+    border-color:#1e293b !important;
+  }
+  html body #tp-aibot-panel .tp-aibot-header,
+  html body #tp-aibot-panel [class*="aibot-header"]{
+    background-color:#4338ca !important;
+    color:#ffffff !important;
+  }
+  html body #tp-aibot-panel .tp-aibot-messages,
+  html body #tp-aibot-panel [class*="aibot-messages"]{
+    background-color:#0f172a !important;
+    color:#f1f5f9 !important;
+  }
+  html body #tp-aibot-panel .tp-aibot-msg,
+  html body #tp-aibot-panel .tp-aibot-msg.is-bot{
+    background-color:#1e293b !important;
+    color:#f1f5f9 !important;
+    border-color:#334155 !important;
+  }
+  html body #tp-aibot-panel .tp-aibot-msg.is-user{
+    background-color:#6366f1 !important;
+    color:#ffffff !important;
+    border-color:#6366f1 !important;
+  }
+  html body #tp-aibot-panel textarea,
+  html body #tp-aibot-panel input[type="text"],
+  html body #tp-aibot-panel .tp-aibot-input,
+  html body #tp-aibot-panel [contenteditable="true"]{
+    background-color:#0f172a !important;
+    color:#f1f5f9 !important;
+    -webkit-text-fill-color:#f1f5f9 !important;
+    caret-color:#f1f5f9 !important;
+    border-color:#334155 !important;
+  }
+  html body #tp-aibot-panel a.epbd-aibot-link{
+    color:#93c5fd !important;
+  }
+}
+
+/* ───── `.dark` / `[data-theme="dark"]` host theme support (some
+   themes don't rely on prefers-color-scheme — re-apply the dark
+   contract whenever the document signals dark via class/attr). ───── */
+html.dark body #tp-aibot-panel,
+html[data-theme="dark"] body #tp-aibot-panel,
+body.dark #tp-aibot-panel,
+body[data-theme="dark"] #tp-aibot-panel{
+  background-color:#0b1220 !important;
+  color:#f1f5f9 !important;
+  border-color:#1e293b !important;
+}
+html.dark body #tp-aibot-panel textarea,
+html[data-theme="dark"] body #tp-aibot-panel textarea,
+body.dark #tp-aibot-panel textarea,
+body[data-theme="dark"] #tp-aibot-panel textarea,
+html.dark body #tp-aibot-panel .tp-aibot-input,
+body.dark #tp-aibot-panel .tp-aibot-input{
+  background-color:#0f172a !important;
+  color:#f1f5f9 !important;
+  -webkit-text-fill-color:#f1f5f9 !important;
+  caret-color:#f1f5f9 !important;
+  border-color:#334155 !important;
+}

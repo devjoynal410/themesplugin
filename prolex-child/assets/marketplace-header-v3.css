@@ -1,0 +1,90 @@
+/* EPBD Marketplace Header v3 — 100% tokenized; colors come from --mh3-* CSS vars set in PHP */
+
+.mh3, .mh3 *{ box-sizing:border-box; }
+.mh3{ font-family:'Hind Siliguri','Inter',system-ui,sans-serif; color:#fff; }
+.mh3 a{ text-decoration:none; color:inherit; }
+
+/* ── Promo strip ───────────────────────────────────────────── */
+.mh3-promo{ background:linear-gradient(90deg,var(--mh3-grad-from,#009473),var(--mh3-grad-to,#005a46)); padding:8px 16px; }
+.mh3-promo__inner{ max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; font-size:13px; }
+.mh3-promo__left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-width:0; }
+.mh3-promo__badge{ background:#facc15; color:#0b1120; font-weight:700; font-size:10px; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:3px; white-space:nowrap; }
+.mh3-promo__text{ margin:0; font-weight:500; }
+.mh3-promo__right{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.mh3-promo__refund{ display:inline-flex; align-items:center; gap:6px; opacity:.92; }
+.mh3-promo__cd{ display:inline-flex; align-items:center; gap:6px; padding-left:12px; border-left:1px solid rgba(255,255,255,.18); }
+.mh3-promo__cd-label{ opacity:.8; font-size:12px; }
+.mh3-promo__cd-cell{ background:rgba(0,0,0,.32); padding:2px 7px; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:13px; font-weight:600; min-width:26px; text-align:center; }
+.mh3-promo__cd-sep{ opacity:.55; }
+.mh3-promo__cta{ background:#facc15; color:#0b1120; font-weight:700; font-size:12px; padding:6px 14px; border-radius:999px; display:inline-flex; align-items:center; gap:6px; transition:background .15s, transform .15s; white-space:nowrap; }
+.mh3-promo__cta:hover{ background:#fde047; transform:translateY(-1px); }
+
+/* ── Main row ──────────────────────────────────────────────── */
+.mh3-main{ background:var(--mh3-main,#0b1120); padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.05); }
+.mh3-main__inner{ max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.mh3-main__left{ display:flex; align-items:center; gap:28px; min-width:0; }
+.mh3-main__right{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+
+.mh3-brand{ display:flex; align-items:center; gap:10px; }
+.mh3-brand__logo{ width:40px; height:40px; border-radius:10px; object-fit:cover; }
+.mh3-brand__mark{ width:40px; height:40px; border-radius:10px; background:var(--mh3-accent,#00a884); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; box-shadow:0 6px 18px -6px var(--mh3-accent,#00a884); text-transform:uppercase; }
+.mh3-brand__txt{ display:flex; flex-direction:column; line-height:1; }
+.mh3-brand__name{ font-weight:800; font-size:18px; letter-spacing:-.01em; color:#fff; }
+.mh3-brand__tagline{ font-size:10px; color:#94a3b8; letter-spacing:.18em; text-transform:uppercase; margin-top:4px; }
+
+.mh3-nav{ display:none; align-items:center; gap:22px; font-size:15px; font-weight:500; }
+@media (min-width:1200px){ .mh3-nav{ display:flex; } }
+.mh3-nav__a{ color:#cbd5e1; transition:color .15s; padding:6px 0; }
+.mh3-nav__a:hover{ color:#fff; }
+.mh3-nav__a--cur{ color:var(--mh3-accent,#00a884); }
+
+.mh3-premium{ display:none; align-items:center; gap:6px; background:var(--mh3-accent2,#ff8a00); color:#fff; font-weight:700; font-size:13px; padding:9px 16px; border-radius:10px; transition:transform .15s, background .15s, box-shadow .15s; box-shadow:0 10px 24px -10px var(--mh3-accent2,#ff8a00); }
+@media (min-width:768px){ .mh3-premium{ display:inline-flex; } }
+.mh3-premium:hover{ background:#ffa033; transform:translateY(-1px); }
+.mh3-sep{ display:none; width:1px; height:28px; background:rgba(255,255,255,.1); margin:0 6px; }
+@media (min-width:1024px){ .mh3-sep{ display:block; } }
+
+.mh3-icon{ display:inline-flex; align-items:center; gap:6px; color:#cbd5e1; padding:8px; border-radius:8px; background:transparent; border:0; cursor:pointer; transition:color .15s, background .15s; font:inherit; font-size:13px; font-weight:500; position:relative; }
+.mh3-icon:hover{ color:#fff; background:rgba(255,255,255,.05); }
+.mh3-icon span{ display:none; }
+@media (min-width:640px){ .mh3-icon--login span{ display:inline; } }
+.mh3-icon--cart .epbd-ph-cart__count{ position:absolute; top:4px; right:4px; background:var(--mh3-accent,#00a884); color:#fff; font-size:10px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.mh3-icon--cart .epbd-ph-cart__count[hidden]{ display:none; }
+
+.mh3-lang{ font-size:12px; }
+.mh3-lang select{ background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.1); border-radius:6px; padding:6px 8px; }
+
+/* ── Categories row ────────────────────────────────────────── */
+.mh3-cats{ background:var(--mh3-cat,#0f172a); padding:10px 16px; }
+.mh3-cats__inner{ max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.mh3-cats__list{ display:flex; align-items:center; gap:22px; font-size:13px; font-weight:500; color:#94a3b8; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+.mh3-cats__list::-webkit-scrollbar{ display:none; }
+.mh3-cats__a{ position:relative; padding:4px 0; transition:color .15s; }
+.mh3-cats__a:hover{ color:#fff; }
+.mh3-cats__a:hover::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--mh3-accent,#00a884); border-radius:2px; }
+.mh3-cats__searchbtn{ display:none; align-items:center; gap:8px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); color:#94a3b8; padding:7px 14px; border-radius:8px; cursor:pointer; font:inherit; font-size:13px; min-width:280px; transition:background .15s, color .15s; }
+@media (min-width:1024px){ .mh3-cats__searchbtn{ display:inline-flex; } }
+.mh3-cats__searchbtn:hover{ background:rgba(255,255,255,.08); color:#fff; }
+.mh3-cats__searchbtn span{ flex:1; text-align:left; }
+
+/* ── Overlay search ────────────────────────────────────────── */
+.mh3-overlay{ position:fixed; inset:0; background:rgba(11,17,32,.96); backdrop-filter:blur(8px); z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:120px 24px 24px; }
+.mh3-overlay[hidden]{ display:none; }
+.mh3-overlay__close{ position:absolute; top:24px; right:32px; background:transparent; border:0; color:#fff; font-size:48px; line-height:1; cursor:pointer; padding:8px; opacity:.7; transition:opacity .15s; }
+.mh3-overlay__close:hover{ opacity:1; }
+.mh3-overlay__form{ width:100%; max-width:700px; display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px 18px; }
+.mh3-overlay__icon{ color:var(--mh3-accent,#00a884); flex-shrink:0; }
+.mh3-overlay__form input[type="search"]{ flex:1; background:transparent; border:0; outline:0; color:#fff; font-size:18px; font-family:inherit; }
+.mh3-overlay__form input[type="search"]::placeholder{ color:#64748b; }
+.mh3-overlay__submit{ background:var(--mh3-accent2,#ff8a00); color:#fff; border:0; border-radius:10px; padding:10px 22px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; transition:background .15s; }
+.mh3-overlay__submit:hover{ background:#ffa033; }
+.mh3-overlay__hint{ color:#64748b; font-size:12px; margin-top:16px; }
+
+/* Mobile compact tweaks */
+@media (max-width:639px){
+	.mh3-promo__cd{ display:none; }
+	.mh3-promo__refund{ display:none; }
+	.mh3-brand__tagline{ display:none; }
+	.mh3-main{ padding:10px 12px; }
+	.mh3-cats{ padding:8px 12px; }
+}

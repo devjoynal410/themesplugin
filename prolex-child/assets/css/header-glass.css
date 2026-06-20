@@ -1,0 +1,88 @@
+body.epbd-glass-shell{background:#0a0a0c;color:#e5e7eb}.epbdg-wrap{max-width:1280px;margin:0 auto;padding:24px 16px 0;font-family:"Hind Siliguri",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}.epbdg.site-header{width:100%;display:flex;flex-direction:column;background:rgba(24,24,27,0.45);backdrop-filter:blur(22px) saturate(135%);border:1px solid rgba(255,255,255,0.06);border-radius:18px;box-shadow:0 20px 60px -25px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.04);overflow:hidden}.epbdg__util{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 24px;background:rgba(0,0,0,0.25);border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#a1a1aa;flex-wrap:wrap}.epbdg__util-left,.epbdg__util-right{display:flex;align-items:center;gap:18px;min-width:0}.epbdg__util-item{display:inline-flex;align-items:center;gap:6px;color:#a1a1aa;text-decoration:none;transition:color .2s ease}.epbdg__util-item:hover{color:#ffffff}.epbdg__util-item--wa:hover{color:#25D366}.epbdg__util-item svg{flex-shrink:0}.epbdg__chip{padding:3px 10px;border-radius:999px;background:rgba(255,106,0,0.12);color:#fb923c;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}.epbdg__notice{margin:0;font-size:12px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.epbdg__bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px}.epbdg__brand-cat{display:flex;align-items:center;gap:20px;flex-shrink:0}.epbdg__brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;line-height:1}.epbdg__brand-img{width:40px;height:40px;border-radius:10px;object-fit:contain;background:rgba(255,255,255,.04);padding:4px}.epbdg__brand-img--solo{width:auto;height:44px;max-height:44px;max-width:220px;border-radius:0;background:transparent;padding:0}.epbdg__brand-mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#FF6A00,#f43f5e);color:#fff;font-weight:700;font-size:18px}.epbdg__brand-text{display:flex;flex-direction:column;gap:2px}.epbdg__brand-name{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff}.epbdg__brand-dot{color:#FF6A00}.epbdg__brand-tag{font-size:9px;font-weight:600;color:#71717a;text-transform:uppercase;letter-spacing:.18em}.epbdg__menu{display:flex;align-items:center}.epbdg__menu-list,.epbdg__menu ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px}.epbdg__menu-list li{margin:0}.epbdg__menu-list a{color:#d4d4d8;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s ease;white-space:nowrap}.epbdg__menu-list a:hover,.epbdg__menu-list .current-menu-item>a{color:#FF6A00}.epbdg__actions{display:flex;align-items:center;gap:14px;flex-shrink:0}.epbdg__login{color:#a1a1aa!important;text-decoration:none!important;font-size:14px;font-weight:500;transition:color .2s}.epbdg__login:hover{color:#fff!important}.epbdg__sep{width:1px;height:16px;background:rgba(255,255,255,.1);display:inline-block}.epbdg__cta{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#FF6A00,#f43f5e);color:#fff!important;padding:10px 22px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 22px -8px rgba(255,106,0,.55);transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}.epbdg__cta:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 12px 28px -8px rgba(255,106,0,.7)}.epbdg__cta:active{transform:translateY(0)}.epbdg__cta--block{display:flex;width:100%;padding:14px;margin-top:12px}.epbdg__burger{display:none;background:rgba(39,39,42,.6);border:1px solid rgba(255,255,255,.06);color:#e4e4e7;padding:8px;border-radius:10px;cursor:pointer}.epbdg__mpanel{margin-top:8px;padding:16px;background:rgba(24,24,27,.7);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.06);border-radius:16px}.epbdg__mpanel[hidden]{display:none}.epbdg__mpanel-list{list-style:none;margin:12px 0 0;padding:0}.epbdg__mpanel-list li{border-top:1px solid rgba(255,255,255,.05)}.epbdg__mpanel-list li:first-child{border-top:0}.epbdg__mpanel-list a{display:block;padding:12px 4px;color:#d4d4d8;text-decoration:none;font-weight:500}.epbdg__mpanel-list a:hover{color:#FF6A00}body.epbd-glass-shell .pp-topbar,body.epbd-glass-shell .site-header.pp-header{display:none!important}@media (max-width:1100px){.epbdg__menu{display:none}}@media (max-width:760px){.epbdg-wrap{padding:14px 10px 0}.epbdg__util{padding:7px 14px;font-size:11px}.epbdg__util-right{display:none}.epbdg__bar{padding:12px 14px;gap:12px;flex-wrap:wrap}.epbdg__brand-cat{gap:12px}.epbdg__brand-name{font-size:18px}.epbdg__login{display:none}.epbdg__sep{display:none}.epbdg__burger{display:inline-flex}}@media (max-width:420px){.epbdg__cta{padding:9px 16px;font-size:13px}.epbdg__brand-tag{display:none}}
+/* v1.6.129 — Override aggressive global `nav a, .site-header a {color:var(--lv-fg)!important}` rule from upstream stylesheet. Use higher specificity (.epbdg.site-header chain) to win the cascade. */
+.epbdg.site-header .epbdg__login,.epbdg.site-header a.epbdg__login{color:#a1a1aa!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__login:hover,.epbdg.site-header a.epbdg__login:hover{color:#fff!important}
+.epbdg.site-header .epbdg__cta,.epbdg.site-header a.epbdg__cta{color:#fff!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__menu-list a{color:#d4d4d8!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__menu-list a:hover,.epbdg.site-header .epbdg__menu-list .current-menu-item>a{color:#FF6A00!important}
+.epbdg.site-header .epbdg__brand,.epbdg.site-header a.epbdg__brand{color:#fff!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__util-item,.epbdg.site-header a.epbdg__util-item{color:#a1a1aa!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__util-item:hover{color:#fff!important}
+.epbdg.site-header .epbdg__cart,.epbdg.site-header a.epbdg__cart{color:#fff!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__mpanel-list a{color:#d4d4d8!important;text-decoration:none!important}
+.epbdg.site-header .epbdg__mpanel-list a:hover{color:#FF6A00!important}
+
+/* v1.6.130 — Defensive search icon/link color lock. Future-proof against the upstream `nav a, .site-header a {color:var(--lv-fg)!important}` rule so any search trigger (icon button, link, or input) added to the header stays the intended white/gray instead of inheriting dark global nav color. */
+.epbdg.site-header .epbdg__search,
+.epbdg.site-header a.epbdg__search,
+.epbdg.site-header button.epbdg__search,
+.epbdg.site-header .epbdg__search-toggle,
+.epbdg.site-header .epbdg__search-link,
+.epbdg.site-header a[href*="?s="],
+.epbdg.site-header a[href*="/search"],
+.epbdg.site-header [aria-label*="search" i],
+.epbdg.site-header [aria-label*="সার্চ"],
+.epbdg.site-header [aria-label*="অনুসন্ধান"],
+.epbdg.site-header [class*="search"] a,
+.epbdg.site-header a[class*="search"],
+.epbdg.site-header button[class*="search"],
+.epbdg.site-header .search-toggle,
+.epbdg.site-header .search-form a,
+.epbdg.site-header .wp-block-search__button{
+  color:#e4e4e7 !important;
+  text-decoration:none !important;
+  background:rgba(255,255,255,.07) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+}
+.epbdg.site-header .epbdg__search:hover,
+.epbdg.site-header a.epbdg__search:hover,
+.epbdg.site-header button.epbdg__search:hover,
+.epbdg.site-header .epbdg__search-toggle:hover,
+.epbdg.site-header [aria-label*="search" i]:hover,
+.epbdg.site-header [aria-label*="সার্চ"]:hover{
+  color:#fff !important;
+  border-color:rgba(255,106,0,.45) !important;
+}
+.epbdg.site-header .epbdg__search svg,
+.epbdg.site-header .epbdg__search-toggle svg,
+.epbdg.site-header [class*="search"] svg{
+  color:inherit !important;
+  fill:none !important;
+  stroke:currentColor !important;
+}
+.epbdg.site-header .epbdg__search-input,
+.epbdg.site-header input[type="search"]{
+  color:#fff !important;
+  background:rgba(0,0,0,.25) !important;
+  border:1px solid rgba(255,255,255,.1) !important;
+}
+.epbdg.site-header .epbdg__search-input::placeholder,
+.epbdg.site-header input[type="search"]::placeholder{
+  color:#a1a1aa !important;
+}
+
+/* v1.6.131 — Bulletproof color lock via CSS custom property override. Upstream broad rule `nav a,.site-header a {color:var(--lv-fg)!important}` reads `--lv-fg` at the element where color resolves. Re-declaring `--lv-fg` on each header child element makes the broad rule itself compute the correct color — no specificity battle, no @layer order issues, no !important war. Works regardless of cascade layer the upstream rule lives in. */
+.epbdg.site-header .epbdg__brand{--lv-fg:#fff;--lv-primary:#fff;--accent:#fff}
+.epbdg.site-header .epbdg__login{--lv-fg:#a1a1aa;--lv-primary:#a1a1aa;--accent:#a1a1aa}
+.epbdg.site-header .epbdg__login:hover,
+.epbdg.site-header .epbdg__login:focus,
+.epbdg.site-header .epbdg__login:active{--lv-fg:#fff;--lv-primary:#fff;--accent:#fff}
+.epbdg.site-header .epbdg__cta{--lv-fg:#fff;--lv-primary:#fff;--accent:#fff}
+.epbdg.site-header .epbdg__cart{--lv-fg:#fff;--lv-primary:#fff;--accent:#fff}
+.epbdg.site-header .epbdg__menu-list a{--lv-fg:#d4d4d8;--lv-primary:#d4d4d8;--accent:#d4d4d8}
+.epbdg.site-header .epbdg__menu-list a:hover,
+.epbdg.site-header .epbdg__menu-list a:focus,
+.epbdg.site-header .epbdg__menu-list .current-menu-item>a,
+.epbdg.site-header .epbdg__menu-list .current_page_item>a{--lv-fg:#FF6A00;--lv-primary:#FF6A00;--accent:#FF6A00}
+.epbdg.site-header .epbdg__util-item{--lv-fg:#a1a1aa;--lv-primary:#a1a1aa;--accent:#a1a1aa}
+.epbdg.site-header .epbdg__util-item:hover{--lv-fg:#fff;--lv-primary:#fff;--accent:#fff}
+.epbdg.site-header .epbdg__util-item--wa:hover{--lv-fg:#25D366;--lv-primary:#25D366;--accent:#25D366}
+.epbdg.site-header .epbdg__burger{--lv-fg:#e4e4e7;--lv-primary:#e4e4e7;--accent:#e4e4e7}
+.epbdg.site-header .epbdg__mpanel-list a{--lv-fg:#d4d4d8;--lv-primary:#d4d4d8;--accent:#d4d4d8}
+.epbdg.site-header .epbdg__mpanel-list a:hover,
+.epbdg.site-header .epbdg__mpanel-list a:focus{--lv-fg:#FF6A00;--lv-primary:#FF6A00;--accent:#FF6A00}
+.epbdg.site-header .epbdg__search,
+.epbdg.site-header .epbdg__search-toggle,
+.epbdg.site-header [class*="search"]{--lv-fg:#e4e4e7;--lv-primary:#e4e4e7;--accent:#e4e4e7}
+.epbdg.site-header .epbdg__search:hover,
+.epbdg.site-header .epbdg__search-toggle:hover{--lv-fg:#fff;--lv-primary:#fff;--accent:#fff}

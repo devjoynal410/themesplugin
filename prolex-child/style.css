@@ -1,0 +1,1442 @@
+/*
+Theme Name: Themes Plugin Pixel Perfect Child
+Theme URI: https://themesplugin.net
+Template: prolex-theme
+Author: Themes Plugin
+Author URI: https://themesplugin.net
+Description: Official child theme for Themes Plugin Pixel Perfect. Safely add custom CSS, functions and template overrides without losing them when the parent theme updates.
+Version: 1.7.77
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: prolex-child
+Tags: blog, business, custom-menu, featured-images, threaded-comments, translation-ready
+*/
+
+/* ============================================================
+   Add your custom CSS below — overrides parent theme styles.
+   Parent theme styles are enqueued automatically via functions.php
+   ============================================================ */
+
+/* ============================================================
+   1.6.72 — Footer link readability override
+   Parent/child gradient mask was applying
+   -webkit-text-fill-color: rgba(255,255,255,0.45)
+   making footer column links nearly invisible on the
+   cream paper tiles. Force ink-on-cream contrast and
+   ember hover. Scoped to footer only.
+   ============================================================ */
+footer,
+footer p,
+footer li,
+footer span,
+footer h1, footer h2, footer h3, footer h4, footer h5, footer h6,
+footer .widget-title,
+footer .footer-title,
+footer .epbd-foot__title {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    opacity: 1 !important;
+}
+
+footer a,
+footer .menu a,
+footer .widget a,
+footer .epbd-foot__nav a,
+footer .epbd-foot__links a {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+    opacity: 1 !important;
+    text-decoration: none;
+    transition: color .15s ease;
+}
+
+footer a:hover,
+footer a:focus {
+    color: #e8541a !important;
+    -webkit-text-fill-color: #e8541a !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* Dark copyright / legal strip keeps inverted contrast */
+footer .epbd-foot__legal,
+footer .epbd-foot__legal *,
+footer .footer-bottom,
+footer .footer-bottom * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+footer .epbd-foot__legal a:hover,
+footer .footer-bottom a:hover {
+    color: #ffb38a !important;
+    -webkit-text-fill-color: #ffb38a !important;
+}
+
+/* ============================================================
+   1.6.73 — Footer widget headings + column links contrast (WCAG AA)
+   Parent uses .footer-widgets h3.widget-title and class-scoped
+   gradient masks (-webkit-text-fill-color: transparent) that
+   beat plain footer h3 / footer a selectors on specificity.
+   Boost selector specificity (compound + attribute) and force
+   solid ink colour so column links/headings hit >= 4.5:1.
+   Dark copyright/legal bar gets high-contrast inverted text.
+   ============================================================ */
+html body footer h1.widget-title,
+html body footer h2.widget-title,
+html body footer h3.widget-title,
+html body footer h4.widget-title,
+html body footer h5.widget-title,
+html body footer h6.widget-title,
+html body footer .widget-title,
+html body footer [class*="widget"] h1,
+html body footer [class*="widget"] h2,
+html body footer [class*="widget"] h3,
+html body footer [class*="widget"] h4,
+html body footer [class*="widget"] h5,
+html body footer [class*="widget"] h6,
+html body footer [class*="footer"] h1,
+html body footer [class*="footer"] h2,
+html body footer [class*="footer"] h3,
+html body footer [class*="footer"] h4,
+html body footer [class*="footer"] h5,
+html body footer [class*="footer"] h6,
+html body [class*="footer-widgets"] .widget-title,
+html body [class*="footer-widgets"] h3,
+html body [class*="footer-widgets"] h4 {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+    background: none !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    font-weight: 800 !important;
+}
+
+html body footer [class*="widget"] a,
+html body footer [class*="footer"] a,
+html body footer .widget a,
+html body footer .menu a,
+html body footer ul li a,
+html body [class*="footer-widgets"] a,
+html body [class*="footer-widgets"] li a {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+    background: none !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    text-decoration: none;
+    transition: color .15s ease;
+}
+
+html body footer [class*="widget"] a:hover,
+html body footer [class*="widget"] a:focus,
+html body footer [class*="footer"] a:hover,
+html body footer [class*="footer"] a:focus,
+html body [class*="footer-widgets"] a:hover,
+html body [class*="footer-widgets"] a:focus {
+    color: #b53d10 !important;          /* darker ember keeps AA on cream */
+    -webkit-text-fill-color: #b53d10 !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* Dark copyright / legal strip — invert to white for AA on grey */
+html body footer [class*="copyright"],
+html body footer [class*="copyright"] *,
+html body footer [class*="footer-bottom"],
+html body footer [class*="footer-bottom"] *,
+html body footer .site-info,
+html body footer .site-info * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    opacity: 1 !important;
+}
+html body footer [class*="copyright"] a:hover,
+html body footer [class*="footer-bottom"] a:hover,
+html body footer .site-info a:hover {
+    color: #ffd2b8 !important;
+    -webkit-text-fill-color: #ffd2b8 !important;
+}
+
+/* ============================================================
+   1.6.74 — Footer remaining 3 contrast fixes (WCAG AA cleanup)
+   - .mkh-brand-tagline "crocoblock expert" blue badge → darker ink-ember
+   - p.footer-desc about paragraph slate-300 → ink #0a0a0a
+   - .mkh-copyright a links on dark strip → solid white
+   ============================================================ */
+html body footer .mkh-brand-tagline,
+html body footer [class*="brand-tagline"],
+html body footer [class*="brand"] [class*="tagline"] {
+    color: #b53d10 !important;
+    -webkit-text-fill-color: #b53d10 !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    opacity: 1 !important;
+    font-weight: 800 !important;
+}
+
+html body footer p.footer-desc,
+html body footer .footer-desc,
+html body footer [class*="footer-desc"],
+html body footer [class*="footer"] p.footer-desc {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+    opacity: 1 !important;
+}
+
+/* Copyright / footer-bottom dark strip — force white text AND links */
+html body footer p.mkh-copyright,
+html body footer p.mkh-copyright *,
+html body footer p.mkh-copyright a,
+html body footer .mkh-copyright,
+html body footer .mkh-copyright *,
+html body footer .mkh-copyright a,
+html body footer [class*="mkh-copyright"] a,
+html body footer [class*="copyright"] a,
+html body footer [class*="footer-bottom"] a,
+html body footer .site-info a {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    opacity: 1 !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+html body footer [class*="copyright"] a:hover,
+html body footer [class*="footer-bottom"] a:hover,
+html body footer .mkh-copyright a:hover,
+html body footer .site-info a:hover {
+    color: #ffd2b8 !important;
+    -webkit-text-fill-color: #ffd2b8 !important;
+}
+
+/* ============================================================
+   1.6.75 — Header & Footer POLISH PASS
+   Brand: WP Theme Bazar (orange #fc6c2f + deep navy)
+   Goal: tighter spacing, refined shadows, smoother hover,
+         sticky-header elevation, social/payment row alignment,
+         mobile menu polish, link transitions.
+   All overrides namespaced under html body to beat parent.
+   ============================================================ */
+
+/* ---------- HEADER ---------- */
+html body header.site-header,
+html body header[class*="site-header"],
+html body header[class*="header"][class*="main"] {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(15,23,42,0.06) !important;
+    transition: box-shadow .25s ease, background .25s ease, transform .25s ease;
+    backdrop-filter: saturate(180%) blur(8px);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+}
+html body header.site-header.is-sticky,
+html body header[class*="header"].sticky,
+html body header[class*="header"][class*="scrolled"] {
+    box-shadow: 0 6px 24px -12px rgba(15,23,42,0.18) !important;
+}
+
+/* Header nav links — smooth orange hover with underline grow */
+html body header a,
+html body header [class*="menu"] a,
+html body header nav a {
+    position: relative;
+    transition: color .18s ease;
+}
+html body header [class*="menu"] > li > a:hover,
+html body header nav > ul > li > a:hover,
+html body header nav a:hover {
+    color: #fc6c2f !important;
+    -webkit-text-fill-color: #fc6c2f !important;
+}
+html body header [class*="menu"] > li > a::after,
+html body header nav > ul > li > a::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -4px;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, #fc6c2f, #fb3a30);
+    transition: width .22s ease, left .22s ease;
+    border-radius: 2px;
+}
+html body header [class*="menu"] > li > a:hover::after,
+html body header nav > ul > li > a:hover::after,
+html body header [class*="menu"] > li.current-menu-item > a::after {
+    width: 80%;
+    left: 10%;
+}
+
+/* Header CTA / cart / search icons */
+html body header [class*="cart"] a,
+html body header [class*="header-cart"],
+html body header [class*="search"] a {
+    transition: transform .18s ease, color .18s ease;
+}
+html body header [class*="cart"] a:hover,
+html body header [class*="search"] a:hover {
+    transform: translateY(-1px);
+    color: #fc6c2f !important;
+}
+
+/* Mobile menu polish */
+@media (max-width: 1024px) {
+    html body header [class*="mobile-menu"],
+    html body header [class*="off-canvas"] {
+        background: #ffffff !important;
+        box-shadow: -10px 0 40px -10px rgba(15,23,42,0.25) !important;
+    }
+    html body header [class*="mobile-menu"] a {
+        padding: 12px 16px !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+    }
+    html body header [class*="mobile-menu"] a:hover,
+    html body header [class*="mobile-menu"] a:focus {
+        background: rgba(252,108,47,0.08) !important;
+        color: #fc6c2f !important;
+    }
+}
+
+/* ---------- FOOTER ---------- */
+html body footer {
+    background: linear-gradient(180deg, #f7f4ef 0%, #f0ebe3 100%) !important;
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, #fc6c2f, #fb3a30, #0c1929) 1;
+}
+
+/* Footer widget columns — tighter rhythm */
+html body footer [class*="footer-widgets"],
+html body footer [class*="footer-top"] {
+    padding-top: 56px !important;
+    padding-bottom: 40px !important;
+}
+html body footer [class*="footer-widgets"] [class*="widget"]:not(:last-child) {
+    margin-bottom: 24px;
+}
+
+/* Footer widget headings — bold and brand-aligned */
+html body footer h3.widget-title,
+html body footer .widget-title,
+html body footer [class*="widget"] h3,
+html body footer [class*="widget"] h4 {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 18px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid rgba(252,108,47,0.18);
+    color: #0c1929 !important;
+    -webkit-text-fill-color: #0c1929 !important;
+}
+
+/* Footer column links — subtle indent on hover */
+html body footer [class*="widget"] ul li {
+    margin-bottom: 8px;
+}
+html body footer [class*="widget"] ul li a {
+    transition: color .18s ease, padding-left .18s ease, transform .18s ease;
+    display: inline-block;
+}
+html body footer [class*="widget"] ul li a:hover {
+    color: #b53d10 !important;
+    -webkit-text-fill-color: #b53d10 !important;
+    padding-left: 6px;
+    text-decoration: none !important;
+}
+html body footer [class*="widget"] ul li a:hover::before {
+    content: "→ ";
+    color: #fc6c2f;
+    margin-left: -16px;
+    margin-right: 4px;
+}
+
+/* Social icons row */
+html body footer [class*="social"] a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(12,25,41,0.06);
+    transition: background .2s ease, transform .2s ease, color .2s ease;
+    margin-right: 6px;
+}
+html body footer [class*="social"] a:hover {
+    background: linear-gradient(135deg, #fc6c2f, #fb3a30) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Brand / logo block */
+html body footer [class*="brand"],
+html body footer [class*="footer-logo"] {
+    margin-bottom: 20px;
+}
+
+/* Copyright bar — deeper navy, refined */
+html body footer [class*="copyright"],
+html body footer [class*="footer-bottom"],
+html body footer .site-info {
+    background: linear-gradient(180deg, #0c1929 0%, #060d18 100%) !important;
+    padding: 18px 0 !important;
+    border-top: 1px solid rgba(252,108,47,0.25);
+}
+html body footer [class*="copyright"] .container,
+html body footer [class*="footer-bottom"] .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Payment methods row */
+html body footer [class*="payment"] img,
+html body footer [class*="payment"] svg {
+    height: 22px; width: auto;
+    filter: grayscale(20%);
+    opacity: 0.85;
+    transition: filter .2s ease, opacity .2s ease, transform .2s ease;
+}
+html body footer [class*="payment"] img:hover,
+html body footer [class*="payment"] svg:hover {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+/* Scrollbar-safe focus states for keyboard nav */
+html body header a:focus-visible,
+html body footer a:focus-visible {
+    outline: 2px solid #fc6c2f;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   1.6.76 — Stronger live Header/Footer polish
+   Makes the live update visibly clearer: deep-navy floating header,
+   premium CTA glow, sharper footer cards/links, and mobile-safe spacing.
+   ============================================================ */
+
+html body .epbdg-wrap {
+    padding-top: 18px !important;
+}
+
+html body header.epbdg.site-header {
+    background: linear-gradient(135deg, rgba(12,25,41,.94), rgba(21,35,55,.92)) !important;
+    border: 1px solid rgba(255,140,42,.18) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 22px 55px -28px rgba(12,25,41,.95), 0 12px 28px -22px rgba(255,140,42,.65), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    overflow: visible !important;
+}
+
+html body header.epbdg.site-header::before {
+    content: "";
+    display: block;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(90deg, #ff8c2a, #fb3a30, #ffb86b);
+}
+
+html body .epbdg__bar {
+    min-height: 72px;
+    padding: 14px 22px !important;
+}
+
+html body .epbdg__menu-list a,
+html body .epbdg__menu ul a {
+    color: rgba(255,255,255,.86) !important;
+    font-weight: 700 !important;
+    padding: 10px 0;
+}
+
+html body .epbdg__menu-list .current-menu-item > a,
+html body .epbdg__menu-list a:hover,
+html body .epbdg__menu ul a:hover {
+    color: #ffb86b !important;
+    -webkit-text-fill-color: #ffb86b !important;
+}
+
+html body .epbdg__cta {
+    background: linear-gradient(135deg, #ff8c2a 0%, #fb3a30 100%) !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 32px -14px rgba(255,140,42,.9), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+html body .epbdg__cta:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 20px 38px -16px rgba(255,140,42,1), inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+
+html body .epbdg__cart,
+html body .epbdg__burger {
+    background: rgba(255,255,255,.07) !important;
+    border-color: rgba(255,140,42,.2) !important;
+    color: #ffffff !important;
+}
+
+html body .epbdg__cart:hover,
+html body .epbdg__burger:hover {
+    background: rgba(255,140,42,.18) !important;
+    border-color: rgba(255,140,42,.55) !important;
+}
+
+html body footer {
+    position: relative;
+    background: linear-gradient(180deg, #fff7ec 0%, #f4eadb 55%, #efe2cf 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 -18px 50px -42px rgba(12,25,41,.8);
+}
+
+html body footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff8c2a 0%, #fb3a30 42%, #0c1929 100%);
+}
+
+html body footer [class*="footer-widgets"],
+html body footer [class*="footer-top"] {
+    padding-top: 64px !important;
+}
+
+html body footer .widget,
+html body footer [class*="footer-widgets"] [class*="widget"] {
+    border-radius: 14px;
+}
+
+html body footer .widget-title,
+html body footer [class*="widget"] h3,
+html body footer [class*="widget"] h4 {
+    border-bottom: 0 !important;
+    position: relative;
+    color: #0c1929 !important;
+    -webkit-text-fill-color: #0c1929 !important;
+}
+
+html body footer .widget-title::after,
+html body footer [class*="widget"] h3::after,
+html body footer [class*="widget"] h4::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8c2a, #fb3a30);
+}
+
+html body footer [class*="widget"] ul li a,
+html body footer [class*="footer"] a {
+    border-radius: 8px;
+}
+
+html body footer [class*="widget"] ul li a:hover {
+    color: #9f2f0b !important;
+    -webkit-text-fill-color: #9f2f0b !important;
+    background: rgba(255,140,42,.08);
+    padding-left: 10px;
+}
+
+html body footer [class*="copyright"],
+html body footer [class*="footer-bottom"],
+html body footer .site-info {
+    background: linear-gradient(135deg, #0c1929 0%, #152337 65%, #07111f 100%) !important;
+    border-top: 1px solid rgba(255,140,42,.34) !important;
+}
+
+@media (max-width: 760px) {
+    html body .epbdg-wrap { padding: 12px 10px 0 !important; }
+    html body header.epbdg.site-header { border-radius: 16px !important; }
+    html body header.epbdg.site-header::before { border-radius: 16px 16px 0 0; }
+    html body .epbdg__bar { min-height: 64px; padding: 12px 14px !important; }
+    html body footer [class*="footer-widgets"],
+    html body footer [class*="footer-top"] { padding-top: 44px !important; }
+}
+
+/* ============================================================
+   1.6.77 — Live WP Theme Bazar header/footer selectors
+   Current live header uses .pt-topbar + #pt-navbar instead of the
+   child glass header classes, so this pass targets the actual DOM.
+   ============================================================ */
+
+html body .pt-accent-line {
+    height: 4px !important;
+    background: linear-gradient(90deg, #ff8c2a 0%, #fb3a30 45%, #152337 100%) !important;
+}
+
+html body .pt-notice-bar {
+    background: linear-gradient(90deg, #0c1929 0%, #152337 100%) !important;
+    color: #fff7ec !important;
+    border-bottom: 1px solid rgba(255,140,42,.28) !important;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.05) !important;
+}
+
+html body .pt-notice-label,
+html body .pt-notice-item {
+    color: #fff7ec !important;
+    -webkit-text-fill-color: #fff7ec !important;
+}
+
+html body .pt-topbar {
+    background: linear-gradient(180deg, #fffaf3 0%, #fff3e5 100%) !important;
+    border-bottom: 1px solid rgba(12,25,41,.08) !important;
+    box-shadow: 0 10px 28px -24px rgba(12,25,41,.55) !important;
+}
+
+html body .pt-logo,
+html body .pt-mob-logo,
+html body .pt-drawer-logo {
+    background: #ffffff !important;
+    border: 1px solid rgba(12,25,41,.08) !important;
+    box-shadow: 0 10px 24px -18px rgba(12,25,41,.5) !important;
+}
+
+html body .pt-topbar-badge,
+html body .pt-topbar-right a {
+    border-radius: 999px !important;
+    border: 1px solid rgba(255,140,42,.18) !important;
+    background: rgba(255,140,42,.08) !important;
+    color: #0c1929 !important;
+    -webkit-text-fill-color: #0c1929 !important;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease !important;
+}
+
+html body .pt-topbar-badge:hover,
+html body .pt-topbar-right a:hover {
+    transform: translateY(-1px) !important;
+    border-color: rgba(255,140,42,.48) !important;
+    background: rgba(255,140,42,.16) !important;
+    color: #b53d10 !important;
+    -webkit-text-fill-color: #b53d10 !important;
+}
+
+html body #pt-navbar.pt-navbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 900 !important;
+    margin: 0 auto 18px !important;
+    max-width: 1180px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, rgba(12,25,41,.98), rgba(21,35,55,.96)) !important;
+    border: 1px solid rgba(255,140,42,.2) !important;
+    box-shadow: 0 24px 55px -30px rgba(12,25,41,.95), 0 12px 28px -24px rgba(255,140,42,.75), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    backdrop-filter: blur(14px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+}
+
+html body #pt-navbar.pt-navbar::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 0;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: linear-gradient(90deg, #ff8c2a, #fb3a30, #ffb86b);
+}
+
+html body .pt-nav-links {
+    gap: 4px !important;
+}
+
+html body .pt-nav-link {
+    position: relative !important;
+    color: rgba(255,255,255,.9) !important;
+    -webkit-text-fill-color: rgba(255,255,255,.9) !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    transition: color .18s ease, background .18s ease, transform .18s ease !important;
+}
+
+html body .pt-nav-link:hover,
+html body .pt-nav-item:hover > .pt-nav-link,
+html body .pt-nav-link[aria-current="page"] {
+    background: rgba(255,140,42,.13) !important;
+    color: #ffb86b !important;
+    -webkit-text-fill-color: #ffb86b !important;
+    transform: translateY(-1px) !important;
+}
+
+html body .pt-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 7px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8c2a, #fb3a30);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+
+html body .pt-nav-link:hover::after,
+html body .pt-nav-item:hover > .pt-nav-link::after,
+html body .pt-nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+html body .pt-mobile-nav {
+    background: linear-gradient(180deg, #fffaf3, #fff2e2) !important;
+    border-left: 1px solid rgba(255,140,42,.2) !important;
+    box-shadow: -22px 0 50px -28px rgba(12,25,41,.9) !important;
+}
+
+html body .pt-mobile-nav a {
+    border-radius: 12px !important;
+}
+
+html body .pt-mobile-nav a:hover {
+    background: rgba(255,140,42,.1) !important;
+    color: #b53d10 !important;
+    -webkit-text-fill-color: #b53d10 !important;
+}
+
+html body footer.site-footer {
+    border-top: 0 !important;
+    background: linear-gradient(180deg, #fff7ec 0%, #f3e6d3 100%) !important;
+}
+
+html body footer.site-footer .mkh-footer-top {
+    position: relative !important;
+    padding-top: 66px !important;
+    background: transparent !important;
+}
+
+html body footer.site-footer .mkh-footer-top::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff8c2a 0%, #fb3a30 44%, #0c1929 100%);
+}
+
+html body footer.site-footer .mkh-footer-grid {
+    gap: 28px !important;
+}
+
+html body footer.site-footer .mkh-footer-title {
+    color: #0c1929 !important;
+    -webkit-text-fill-color: #0c1929 !important;
+    letter-spacing: .04em !important;
+}
+
+html body footer.site-footer .mkh-footer-title::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8c2a, #fb3a30);
+}
+
+html body footer.site-footer .mkh-col-title,
+html body footer.site-footer .footer-col-title {
+    color: #0c1929 !important;
+    -webkit-text-fill-color: #0c1929 !important;
+    font-weight: 900 !important;
+    letter-spacing: .04em !important;
+}
+
+html body footer.site-footer .mkh-col-title::after,
+html body footer.site-footer .footer-col-title::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8c2a, #fb3a30);
+}
+
+html body footer.site-footer .mkh-footer-links a,
+html body footer.site-footer .mkh-contact-item,
+html body footer.site-footer .mkh-brand-desc {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+}
+
+html body footer.site-footer .mkh-link-list a,
+html body footer.site-footer .footer-links a,
+html body footer.site-footer .mkh-copyright,
+html body footer.site-footer .mkh-copyright a {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+}
+
+html body footer.site-footer .mkh-footer-links a:hover {
+    color: #9f2f0b !important;
+    -webkit-text-fill-color: #9f2f0b !important;
+    background: rgba(255,140,42,.1) !important;
+    padding-left: 10px !important;
+}
+
+html body footer.site-footer .mkh-footer-bottom {
+    background: linear-gradient(135deg, #0c1929, #152337 65%, #070f1d) !important;
+    border-top: 1px solid rgba(255,140,42,.34) !important;
+}
+
+html body footer.site-footer .mkh-footer-bar {
+    background: linear-gradient(135deg, #0c1929, #152337 65%, #070f1d) !important;
+    border-top: 1px solid rgba(255,140,42,.34) !important;
+    border-radius: 14px !important;
+    margin-top: 32px !important;
+    padding: 18px 22px !important;
+}
+
+html body footer.site-footer .mkh-footer-bar,
+html body footer.site-footer .mkh-footer-bar *,
+html body footer.site-footer .mkh-copyright,
+html body footer.site-footer .mkh-copyright * {
+    color: #fff7ec !important;
+    -webkit-text-fill-color: #fff7ec !important;
+}
+
+@media (max-width: 782px) {
+    html body #pt-navbar.pt-navbar {
+        margin-left: 10px !important;
+        margin-right: 10px !important;
+        border-radius: 15px !important;
+    }
+    html body .pt-nav-link { padding: 11px 12px !important; }
+}
+
+/* =====================================================================
+ * v1.6.99 — Shop product card title visibility fix
+ * Parent theme-এর .pp-pcard__title a default color #f8fafc (near-white),
+ * যা শুধু body.light বা body[data-theme=light] থাকলে dark হয়। বাস্তবে
+ * body-তে এই class থাকে না, ফলে white card-এ titles invisible হয়ে যেত।
+ * নিচের override প্রতিটি context-এ proper dark color enforce করে।
+ * ===================================================================== */
+.pp-pcard__title a,
+.pp-pcard__title a:link,
+.pp-pcard__title a:visited {
+    color: #0f172a !important;
+}
+.pp-pcard__title a:hover,
+.pp-pcard__title a:focus {
+    color: var(--color-primary, #2563eb) !important;
+}
+/* Price-এ একই pattern (parent default near-white) — readability fix */
+.pp-pcard__price {
+    color: #0f172a !important;
+}
+.pp-pcard__price del,
+.pp-pcard__price .price-old {
+    color: #94a3b8 !important;
+}
+
+/* ============================================================
+   v1.6.106 — "আমরা vs অন্যান্য মার্কেটপ্লেস" RECOMMENDED ribbon
+   responsive fix (long Bengali labels were overflowing/clipping)
+   ============================================================ */
+.ph-whyus__col--us::before {
+    /* fluid sizing instead of fixed .66rem */
+    font-size: clamp(.6rem, 1.6vw, .75rem) !important;
+    letter-spacing: .04em !important;
+    padding: 5px 12px !important;
+    white-space: nowrap !important;
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2 !important;
+    /* keep on top, not floating off edge */
+    right: 14px !important;
+    left: auto;
+    top: -12px !important;
+    transform: none;
+    z-index: 3;
+}
+
+/* Tablet — give it a bit more room */
+@media (max-width: 900px) {
+    .ph-whyus__col--us::before {
+        font-size: clamp(.58rem, 1.8vw, .7rem) !important;
+        padding: 4px 10px !important;
+        right: 12px !important;
+        top: -10px !important;
+    }
+}
+
+/* Mobile — recenter, allow it to wrap if user set a very long label */
+@media (max-width: 600px) {
+    .ph-whyus__col--us::before {
+        font-size: .62rem !important;
+        padding: 4px 9px !important;
+        right: 50% !important;
+        transform: translateX(50%) !important;
+        top: -9px !important;
+        max-width: calc(100% - 16px);
+        white-space: normal !important;
+        text-align: center;
+        line-height: 1.15 !important;
+    }
+}
+
+/* Extra-tight phones (≤360) — shrink one more notch */
+@media (max-width: 360px) {
+    .ph-whyus__col--us::before {
+        font-size: .58rem !important;
+        padding: 3px 8px !important;
+        letter-spacing: .02em !important;
+    }
+}
+
+/* ============================================================
+   v1.6.107 — RECOMMENDED ribbon vertical-clip fix
+   Parent column had overflow:hidden + border-radius which was
+   chopping the top half of the ribbon. Allow overflow and
+   correct the mobile centering (translateX should be -50%).
+   ============================================================ */
+.ph-whyus__col.ph-whyus__col--us {
+    overflow: visible !important;
+}
+.ph-whyus__col--us::before {
+    /* sit fully above the card instead of half-clipped */
+    top: -14px !important;
+}
+@media (max-width: 900px) {
+    .ph-whyus__col--us::before { top: -12px !important; }
+}
+@media (max-width: 600px) {
+    .ph-whyus__col--us::before {
+        top: -11px !important;
+        right: auto !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+}
+
+/* ============================================================
+   v1.6.121 — Single Product page (PDP) polish
+   - Container + 2-col layout (gallery left, summary right)
+   - Hide blog sidebar/widgets on WC pages
+   - Clean price block (strike + sale)
+   - Tabs styling, trust row, related-products spacing
+   ============================================================ */
+
+body.woocommerce.single-product .sidebar,
+body.woocommerce.single-product aside.sidebar,
+body.single-product #secondary,
+body.single-product .widget-area,
+body.archive.woocommerce .sidebar,
+body.woocommerce-page .sidebar,
+body.woocommerce-page #secondary,
+body.woocommerce-page .widget-area {
+    display: none !important;
+}
+
+body.single-product .container.layout,
+body.woocommerce-page .container.layout {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+}
+
+main.epbd-pdp { padding: 28px 0 64px; background: #fff; }
+.epbd-pdp__container {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+}
+.epbd-pdp__breadcrumb { margin: 0 0 18px; font-size: 13.5px; color: #64748b; }
+.epbd-pdp__breadcrumb .woocommerce-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.epbd-pdp__breadcrumb a { color: #2563eb; text-decoration: none; }
+.epbd-pdp__breadcrumb .sep { color: #cbd5e1; padding: 0 4px; }
+
+/* Force WC product summary grid (gallery left / summary right) */
+.epbd-pdp div.product {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+@media (max-width: 860px) {
+    .epbd-pdp div.product { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.epbd-pdp div.product .woocommerce-product-gallery {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    background: #f8fafc;
+    box-shadow: 0 6px 24px -16px rgba(2,8,23,.18);
+}
+.epbd-pdp div.product .woocommerce-product-gallery__image img {
+    border-radius: 12px;
+    background: #fff;
+}
+
+.epbd-pdp div.product .summary {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0;
+}
+.epbd-pdp .product_title.entry-title {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: #0b1220;
+    font-weight: 800;
+}
+.epbd-pdp p.price,
+.epbd-pdp .price {
+    display: flex !important;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 1.8rem;
+    color: #b91c1c;
+    font-weight: 800;
+    margin: 4px 0 18px;
+}
+.epbd-pdp .price del,
+.epbd-pdp .price del bdi {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+.epbd-pdp .price ins,
+.epbd-pdp .price ins bdi { background: transparent; color: #b91c1c; text-decoration: none; }
+.epbd-pdp .price .screen-reader-text { display: none !important; }
+
+.epbd-pdp .woocommerce-product-details__short-description {
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    background: #f1f5f9;
+    border-left: 4px solid #f97316;
+    border-radius: 8px;
+}
+
+.epbd-pdp form.cart {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 6px 0 22px;
+}
+.epbd-pdp form.cart .quantity input.qty {
+    width: 70px; height: 48px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+.epbd-pdp .single_add_to_cart_button.button {
+    background: linear-gradient(135deg, #f97316, #ea580c) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 14px 28px !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    letter-spacing: .01em;
+    box-shadow: 0 10px 24px -12px rgba(234,88,12,.55);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.epbd-pdp .single_add_to_cart_button.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px -12px rgba(234,88,12,.65);
+}
+
+.epbd-pdp .product_meta {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+    margin-top: 10px;
+    font-size: .92rem;
+    color: #475569;
+}
+.epbd-pdp .product_meta > span { display: block; margin: 4px 0; }
+
+/* Trust row */
+.epbd-pdp__trust { margin: 28px 0 8px; }
+.epbd-pdp__trust-list {
+    list-style: none; margin: 0; padding: 14px 18px;
+    display: flex; flex-wrap: wrap; gap: 18px 26px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    color: #7c2d12;
+    font-weight: 600;
+    font-size: .95rem;
+}
+.epbd-pdp__trust-list li { display: inline-flex; align-items: center; gap: 8px; }
+.epbd-pdp__trust-ico { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; background: #fff; border-radius: 6px; border: 1px solid #fed7aa; }
+.epbd-pdp__trust-wa {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #16a34a; color: #fff !important;
+    padding: 7px 14px; border-radius: 8px;
+    text-decoration: none !important; font-weight: 700;
+}
+.epbd-pdp__trust-wa:hover { background: #15803d; }
+
+/* WC Tabs */
+.epbd-pdp .woocommerce-tabs {
+    grid-column: 1 / -1;
+    margin-top: 36px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 28px;
+}
+.epbd-pdp .woocommerce-tabs ul.tabs {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    padding: 0; margin: 0 0 18px;
+    border-bottom: 2px solid #e2e8f0;
+    list-style: none;
+}
+.epbd-pdp .woocommerce-tabs ul.tabs li {
+    background: transparent; border: none; padding: 0; margin: 0;
+}
+.epbd-pdp .woocommerce-tabs ul.tabs li a {
+    display: inline-block;
+    padding: 12px 20px;
+    color: #475569;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    text-decoration: none;
+}
+.epbd-pdp .woocommerce-tabs ul.tabs li.active a {
+    color: #ea580c; border-bottom-color: #ea580c;
+}
+.epbd-pdp .woocommerce-tabs .panel h2 { font-size: 1.4rem; margin: 0 0 12px; color: #0b1220; }
+.epbd-pdp .woocommerce-tabs .panel { color: #334155; line-height: 1.75; }
+
+/* Related products */
+.epbd-pdp .related.products, .epbd-pdp .upsells.products {
+    grid-column: 1 / -1;
+    margin-top: 40px;
+}
+.epbd-pdp .related.products > h2, .epbd-pdp .upsells.products > h2 {
+    font-size: 1.4rem; color: #0b1220; margin: 0 0 18px;
+}
+.epbd-pdp .related.products ul.products,
+.epbd-pdp .upsells.products ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0; margin: 0; list-style: none;
+}
+.epbd-pdp .related.products li.product,
+.epbd-pdp .upsells.products li.product {
+    width: 100% !important; margin: 0 !important; float: none !important;
+    background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 12px; padding: 14px;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.epbd-pdp .related.products li.product:hover,
+.epbd-pdp .upsells.products li.product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px -14px rgba(2,8,23,.18);
+}
+.epbd-pdp .related.products li.product .woocommerce-loop-product__title,
+.epbd-pdp .upsells.products li.product .woocommerce-loop-product__title {
+    font-size: 1rem; padding: 8px 0 6px; color: #0b1220; font-weight: 700;
+}
+.epbd-pdp .related.products li.product .price,
+.epbd-pdp .upsells.products li.product .price {
+    color: #b91c1c; font-weight: 700; font-size: 1rem;
+}
+.epbd-pdp .related.products li.product a.button,
+.epbd-pdp .upsells.products li.product a.button {
+    background: #ea580c; color: #fff !important;
+    border-radius: 8px; font-weight: 600; padding: 8px 14px;
+}
+
+/* ============================================================
+   v1.6.123 — Related Products grid hardening
+   Force .related.products & .upsells.products to span the full
+   single-product grid (was being squeezed into 1 column by WC's
+   default float widths). Clean 4/3/2/1 responsive card grid with
+   polished card styling, sale badge, prominent price + button.
+   ============================================================ */
+
+/* Force full-width within div.product grid */
+.epbd-pdp div.product > .related.products,
+.epbd-pdp div.product > .upsells.products,
+.epbd-pdp .related.products,
+.epbd-pdp .upsells.products {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 48px 0 0 !important;
+    padding: 36px 0 0 !important;
+    border-top: 1px solid #e2e8f0;
+    clear: both;
+    float: none !important;
+}
+
+.epbd-pdp .related.products > h2,
+.epbd-pdp .upsells.products > h2 {
+    font-size: 1.5rem !important;
+    color: #0b1220 !important;
+    margin: 0 0 22px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.epbd-pdp .related.products > h2::after,
+.epbd-pdp .upsells.products > h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #f97316 0%, transparent 100%);
+}
+
+.epbd-pdp .related.products ul.products,
+.epbd-pdp .upsells.products ul.products,
+.epbd-pdp ul.products.columns-4,
+.epbd-pdp ul.products.columns-3,
+.epbd-pdp ul.products.columns-2 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+    width: 100% !important;
+}
+@media (max-width: 1100px) {
+    .epbd-pdp .related.products ul.products,
+    .epbd-pdp .upsells.products ul.products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 760px) {
+    .epbd-pdp .related.products ul.products,
+    .epbd-pdp .upsells.products ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+}
+@media (max-width: 420px) {
+    .epbd-pdp .related.products ul.products,
+    .epbd-pdp .upsells.products ul.products {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.epbd-pdp .related.products li.product,
+.epbd-pdp .upsells.products li.product,
+.epbd-pdp ul.products li.product {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    clear: none !important;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.epbd-pdp .related.products li.product:hover,
+.epbd-pdp .upsells.products li.product:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px -18px rgba(2,8,23,.22);
+    border-color: #fdba74;
+}
+
+/* Sale badge — top-right, branded orange */
+.epbd-pdp .related.products li.product .onsale,
+.epbd-pdp .upsells.products li.product .onsale,
+.epbd-pdp ul.products li.product .onsale {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    margin: 0 !important;
+    background: linear-gradient(135deg, #f97316, #ea580c) !important;
+    color: #fff !important;
+    font-size: .72rem !important;
+    font-weight: 800 !important;
+    padding: 5px 11px !important;
+    border-radius: 999px !important;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.2 !important;
+    box-shadow: 0 6px 14px -6px rgba(234,88,12,.6);
+    z-index: 2;
+    min-height: 0 !important;
+    min-width: 0 !important;
+}
+
+/* Product image */
+.epbd-pdp .related.products li.product a img,
+.epbd-pdp .upsells.products li.product a img,
+.epbd-pdp ul.products li.product a img {
+    display: block !important;
+    width: 100% !important;
+    height: 220px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    margin: 0 !important;
+    background: #f1f5f9;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Title */
+.epbd-pdp .related.products li.product .woocommerce-loop-product__title,
+.epbd-pdp .upsells.products li.product .woocommerce-loop-product__title,
+.epbd-pdp ul.products li.product .woocommerce-loop-product__title {
+    font-size: 1.02rem !important;
+    font-weight: 700 !important;
+    color: #0b1220 !important;
+    padding: 14px 16px 4px !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.7em;
+}
+
+/* Price block */
+.epbd-pdp .related.products li.product .price,
+.epbd-pdp .upsells.products li.product .price,
+.epbd-pdp ul.products li.product .price {
+    padding: 0 16px 12px !important;
+    margin: 0 !important;
+    color: #b91c1c !important;
+    font-weight: 800 !important;
+    font-size: 1.08rem !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+.epbd-pdp .related.products li.product .price del,
+.epbd-pdp .upsells.products li.product .price del,
+.epbd-pdp ul.products li.product .price del,
+.epbd-pdp .related.products li.product .price del bdi,
+.epbd-pdp .upsells.products li.product .price del bdi,
+.epbd-pdp ul.products li.product .price del bdi {
+    color: #94a3b8 !important;
+    font-size: .85rem !important;
+    font-weight: 500 !important;
+    text-decoration: line-through !important;
+}
+.epbd-pdp .related.products li.product .price ins,
+.epbd-pdp .upsells.products li.product .price ins,
+.epbd-pdp ul.products li.product .price ins {
+    background: transparent !important;
+    text-decoration: none !important;
+}
+.epbd-pdp .related.products li.product .price .screen-reader-text,
+.epbd-pdp .upsells.products li.product .price .screen-reader-text,
+.epbd-pdp ul.products li.product .price .screen-reader-text {
+    display: none !important;
+}
+
+/* Add to cart / View product button — full width footer */
+.epbd-pdp .related.products li.product a.button,
+.epbd-pdp .upsells.products li.product a.button,
+.epbd-pdp ul.products li.product a.button {
+    display: block !important;
+    margin: auto 14px 14px !important;
+    padding: 11px 14px !important;
+    background: linear-gradient(135deg, #f97316, #ea580c) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: .92rem !important;
+    text-align: center !important;
+    border: none !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    box-shadow: 0 8px 18px -10px rgba(234,88,12,.6);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.epbd-pdp .related.products li.product a.button:hover,
+.epbd-pdp .upsells.products li.product a.button:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #ea580c, #c2410c) !important;
+    box-shadow: 0 14px 28px -10px rgba(234,88,12,.7);
+}
+.epbd-pdp .related.products li.product a.button.added,
+.epbd-pdp .upsells.products li.product a.button.added {
+    background: #16a34a !important;
+    box-shadow: 0 6px 16px -8px rgba(22,163,74,.6);
+}
+.epbd-pdp .related.products li.product a.added_to_cart,
+.epbd-pdp .upsells.products li.product a.added_to_cart {
+    display: block !important;
+    margin: 0 14px 14px !important;
+    padding: 9px 14px !important;
+    background: #fff7ed !important;
+    color: #c2410c !important;
+    border: 1px solid #fed7aa !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    font-weight: 600 !important;
+    font-size: .85rem !important;
+    text-decoration: none !important;
+}
+
+/* v1.6.124 — force .related/.upsells container to be block, not grid.
+   Some inherited rule (likely WC's responsive .products grid) was
+   making the section itself display:grid, squashing the inner
+   ul.products into a single 271px cell. */
+.epbd-pdp .related.products,
+.epbd-pdp .upsells.products,
+.epbd-pdp section.related.products,
+.epbd-pdp section.up-sells.products {
+    display: block !important;
+}
+
+/* v1.6.127 — kill clearfix ::before/::after on WC product ULs.
+   They were inherited (probably from `.clearfix:before { content:"" }`
+   applied to ul.products via some legacy rule) and were occupying
+   grid cells 1 and N+2, pushing item 1 to column 2 and leaving the
+   first column empty. */
+.epbd-pdp .related.products ul.products::before,
+.epbd-pdp .related.products ul.products::after,
+.epbd-pdp .upsells.products ul.products::before,
+.epbd-pdp .upsells.products ul.products::after,
+.epbd-pdp ul.products::before,
+.epbd-pdp ul.products::after,
+.woocommerce ul.products::before,
+.woocommerce ul.products::after {
+    content: none !important;
+    display: none !important;
+}

@@ -1,0 +1,432 @@
+/*
+ * Themes Plugin Design Tokens — colors + fonts
+ * Colors: Clean Light + Bold Orange accent (oklch)
+ * Fonts:  Hind Siliguri (UI/Bangla) + Inter (Latin headings)
+ * Loaded LAST so it overrides parent + child styles.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Color tokens (oklch — modern browsers; safe fallbacks below) */
+  --lv-bg:          oklch(1 0 0);
+  --lv-fg:          oklch(0.18 0.01 265);
+  --lv-card:        oklch(1 0 0);
+  --lv-muted:       oklch(0.965 0.005 265);
+  --lv-muted-fg:    oklch(0.48 0.012 265);
+  --lv-border:      oklch(0.92 0.005 265);
+  --lv-primary:     oklch(0.70 0.19 41);
+  --lv-primary-fg:  oklch(1 0 0);
+  --lv-accent:      oklch(0.96 0.04 41);
+  --lv-accent-fg:   oklch(0.30 0.18 41);
+  --lv-destructive: oklch(0.62 0.24 27);
+
+  /* Gradients & shadows */
+  --lv-gradient-brand: linear-gradient(135deg, oklch(0.74 0.19 41), oklch(0.66 0.22 27));
+  --lv-gradient-hero:  radial-gradient(ellipse 90% 60% at 50% -10%, oklch(0.96 0.04 41 / 0.7), transparent 70%);
+  --lv-shadow-glow:    0 12px 40px -12px oklch(0.70 0.19 41 / 0.45);
+  --lv-shadow-card:    0 1px 2px 0 oklch(0 0 0 / 0.04), 0 12px 32px -16px oklch(0 0 0 / 0.12);
+
+  --lv-radius: 0.625rem;
+
+  /* Override prolex theme tokens (if any) */
+  --color-bg-light: var(--lv-bg);
+  --color-bg:       var(--lv-bg);
+  --color-text:     var(--lv-fg);
+  --color-primary:  var(--lv-primary);
+  --color-accent:   var(--lv-accent);
+  --color-border:   var(--lv-border);
+  /* v1.6.81 — light-mode surface tokens (parent defaults are dark oklch) */
+  --color-surface:        var(--lv-card);
+  --color-surface-2:      var(--lv-muted);
+  --color-border-strong:  oklch(0.86 0.005 265);
+  --color-text-muted:     var(--lv-muted-fg);
+  --color-primary-light:  oklch(0.96 0.04 41);
+  --color-text-on-primary: var(--lv-primary-fg);
+  --color-success:        oklch(0.62 0.16 155);
+  --color-danger:          oklch(0.58 0.22 27);
+  --gradient-brand:       var(--lv-gradient-brand);
+  --gradient-hero:        var(--lv-gradient-hero);
+  --shadow-glow:          var(--lv-shadow-glow);
+}
+
+/* ===== Typography ===== */
+html, body {
+  background: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+  font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif !important;
+  font-feature-settings: 'liga', 'kern';
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', 'Hind Siliguri', system-ui, sans-serif !important;
+  color: var(--lv-fg);
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+.wptb-seo-h1, .site-title, .pt-brand-name { font-family: 'Inter', 'Hind Siliguri', sans-serif !important; }
+
+/* ===== Force light theme on body + main wrappers ===== */
+body.home,
+body.page,
+body.single,
+body.archive,
+#pt-main-content,
+.prolex-home,
+.prolex-info-page,
+main, section, article {
+  background: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+}
+
+/* Header / footer — force light surface */
+.pt-header, .site-header, header.pt-header,
+.pt-footer, .site-footer, footer.pt-footer,
+.ph-footer, .ph-header {
+  background: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+  border-color: var(--lv-border) !important;
+}
+.pt-header *, .pt-footer *, .ph-footer *, .ph-header * {
+  color: var(--lv-fg);
+}
+.pt-footer a, .ph-footer a { color: var(--lv-fg); opacity: .85; }
+.pt-footer a:hover, .ph-footer a:hover { color: var(--lv-primary); opacity: 1; }
+
+/* Notice bar / accent line */
+.pt-accent-line { background: var(--lv-gradient-brand) !important; }
+.pt-notice-bar  { background: var(--lv-accent) !important; color: var(--lv-accent-fg) !important; border-bottom: 1px solid var(--lv-border) !important; }
+.pt-notice-label, .pt-notice-item, .pt-ni-sep, .pt-notice-div { color: var(--lv-accent-fg) !important; }
+.pt-notice-dot { background: var(--lv-primary) !important; }
+
+/* ===== Cards / surfaces ===== */
+.ph-card, .pt-card, .product-card, .ph-gcard,
+.ph-footer__trustbar-item, .ph-secure-badge, .ph-pay-badge,
+.ph-trust-row li, .ph-tbadge {
+  background: var(--lv-card) !important;
+  color: var(--lv-fg) !important;
+  border: 1px solid var(--lv-border) !important;
+  box-shadow: var(--lv-shadow-card);
+}
+
+/* ===== Buttons ===== */
+.ph-btn, .pt-btn, .button, button.primary, .wp-block-button__link,
+.ph-btn--primary, .pt-btn--primary, .ph-pill--primary, .ph-footer__wa {
+  background: var(--lv-primary) !important;
+  color: var(--lv-primary-fg) !important;
+  border: none !important;
+  border-radius: var(--lv-radius) !important;
+  box-shadow: var(--lv-shadow-glow);
+  font-weight: 600;
+  transition: filter .18s ease, transform .18s ease;
+}
+.ph-btn--primary:hover, .pt-btn--primary:hover, .ph-btn:hover, .button:hover,
+.ph-pill--primary:hover, .ph-footer__wa:hover { filter: brightness(1.08); transform: translateY(-1px); color: var(--lv-primary-fg) !important; }
+
+.ph-btn--ghost, .pt-btn--ghost, .button.secondary, .ph-btn--outline {
+  background: transparent !important;
+  color: var(--lv-fg) !important;
+  border: 1px solid var(--lv-border) !important;
+}
+.ph-btn--ghost:hover, .pt-btn--ghost:hover { background: var(--lv-muted) !important; }
+
+/* ===== Links & accents ===== */
+a { color: var(--lv-primary); }
+a:hover { color: oklch(0.62 0.22 41); }
+
+/* Gradient text */
+.ph-gradient, .text-gradient, .pt-gradient {
+  background: var(--lv-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Inputs */
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"],
+input[type="number"], input[type="search"], select, textarea {
+  background: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+  border: 1px solid var(--lv-border) !important;
+  border-radius: var(--lv-radius) !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--lv-primary) !important;
+  box-shadow: 0 0 0 3px oklch(0.70 0.19 41 / 0.15) !important;
+}
+
+/* Hero band */
+.ph-hero, .ph-hero--compact, .pt-hero {
+  background: var(--lv-bg) !important;
+  background-image: var(--lv-gradient-hero) !important;
+  color: var(--lv-fg) !important;
+}
+.ph-hero__title, .pt-hero__title { color: var(--lv-fg) !important; }
+.ph-hero__sub, .pt-hero__sub, .ph-head__sub { color: var(--lv-muted-fg) !important; }
+.ph-eyebrow { color: var(--lv-primary) !important; }
+.ph-dot { background: var(--lv-primary) !important; }
+
+/* Tables, dividers, prose */
+hr, .ph-divider { border-color: var(--lv-border) !important; }
+.ps-prose, .ph-prose { color: var(--lv-fg); }
+.ps-prose a, .ph-prose a { color: var(--lv-primary); }
+
+/* WooCommerce + product */
+.woocommerce, .woocommerce-page, .woocommerce-cart, .woocommerce-checkout,
+.woocommerce-account, .product, .products {
+  background: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+}
+.woocommerce .button, .woocommerce a.button {
+  background: var(--lv-primary) !important;
+  color: var(--lv-primary-fg) !important;
+  border-radius: var(--lv-radius) !important;
+}
+
+/* Footer bottom */
+.ph-footer__bottom, .pt-footer__bottom { border-top: 1px solid var(--lv-border) !important; color: var(--lv-muted-fg) !important; }
+.ph-footer__copy, .ph-footer__meta { color: var(--lv-muted-fg) !important; }
+
+/* Selection */
+::selection { background: var(--lv-primary); color: var(--lv-primary-fg); }
+
+/* ===== UNIVERSAL OVERRIDE — covers EVERY page (blog, shop, archive, plugin, default templates) ===== */
+html, body,
+#page, #wrapper, #content, #primary, #main, #pt-main, .site, .site-content,
+.content-area, .entry-content, .post, .page, .hentry, .wp-site-blocks,
+.wp-block-group, .wp-block-cover, .wp-block-columns, .wp-block-column,
+.elementor, .elementor-section, .elementor-container, .elementor-widget-wrap,
+.container, .row, .col, .wrapper, .inner, .section, .block,
+.woocommerce, .woocommerce-page, .woocommerce-shop, .woocommerce-cart,
+.woocommerce-checkout, .woocommerce-account, .woocommerce-MyAccount-content,
+.woocommerce-products-header, .wc-block-grid, .wp-block-woocommerce-cart {
+  background-color: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+}
+
+/* All headings everywhere */
+h1, h2, h3, h4, h5, h6,
+.entry-title, .page-title, .post-title, .wp-block-heading,
+.woocommerce-loop-product__title, .product_title,
+.elementor-heading-title {
+  color: var(--lv-fg) !important;
+  font-family: 'Inter', 'Hind Siliguri', system-ui, sans-serif !important;
+}
+
+/* Body text everywhere */
+p, li, span, td, th, dd, dt, blockquote, figcaption, label, small,
+.entry-content *, .post-content *, .page-content * {
+  font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+}
+
+/* Links — everywhere */
+a, a:visited { color: var(--lv-primary); text-decoration: none; }
+a:hover, a:focus { color: oklch(0.62 0.22 41); }
+nav a, .menu a, .pt-header a, .site-header a, .main-navigation a,
+.pt-footer a, .site-footer a, .ph-footer a, .widget a, .breadcrumb a {
+  color: var(--lv-fg) !important;
+}
+nav a:hover, .menu a:hover, .pt-header a:hover, .site-header a:hover,
+.pt-footer a:hover, .site-footer a:hover, .ph-footer a:hover {
+  color: var(--lv-primary) !important;
+}
+
+/* Every button on the site */
+button, input[type="submit"], input[type="button"], input[type="reset"],
+.button, .btn, .wp-block-button__link, .wp-element-button,
+.elementor-button, .elementor-button-link,
+.woocommerce a.button, .woocommerce button.button,
+.woocommerce input.button, .woocommerce #respond input#submit,
+.woocommerce-page a.button, .added_to_cart {
+  background: var(--lv-primary) !important;
+  background-image: var(--lv-gradient-brand) !important;
+  color: var(--lv-primary-fg) !important;
+  border: none !important;
+  border-radius: var(--lv-radius) !important;
+  box-shadow: var(--lv-shadow-glow);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+button:hover, .button:hover, .btn:hover, .wp-block-button__link:hover,
+.elementor-button:hover, .woocommerce a.button:hover,
+.woocommerce button.button:hover {
+  opacity: .95;
+  transform: translateY(-1px);
+}
+button.secondary, .button.secondary, .btn-secondary,
+.wp-block-button.is-style-outline .wp-block-button__link {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--lv-primary) !important;
+  border: 1px solid var(--lv-primary) !important;
+  box-shadow: none !important;
+}
+
+/* Widgets, sidebars, cards generic */
+.widget, .widget-area, aside, .sidebar,
+article, .card, .panel, .box, .tile,
+.wp-block-post, .wp-block-latest-posts li,
+.products li.product, ul.products li.product {
+  background: var(--lv-card) !important;
+  color: var(--lv-fg) !important;
+  border: 1px solid var(--lv-border) !important;
+  border-radius: var(--lv-radius);
+}
+
+/* Price + product meta */
+.woocommerce ul.products li.product .price, .woocommerce div.product p.price,
+.woocommerce div.product span.price, .price, ins .amount {
+  color: var(--lv-primary) !important;
+  font-weight: 700;
+}
+del .amount { color: var(--lv-muted-fg) !important; }
+
+/* Forms generic */
+form, fieldset, .form-row, .woocommerce form .form-row {
+  color: var(--lv-fg) !important;
+}
+
+/* Tables */
+table, .wp-block-table table {
+  background: var(--lv-card) !important;
+  color: var(--lv-fg) !important;
+  border-color: var(--lv-border) !important;
+}
+table th { background: var(--lv-muted) !important; color: var(--lv-fg) !important; }
+table td, table th { border-color: var(--lv-border) !important; }
+
+/* Kill any dark / black backgrounds from parent or plugins */
+[class*="bg-dark"], [class*="dark-bg"], [class*="--dark"],
+.has-black-background-color, .has-very-dark-gray-background-color,
+.bg-black, .bg-gray-900, .bg-gray-800 {
+  background-color: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+}
+.has-white-color, .has-black-color { color: var(--lv-fg) !important; }
+
+/* Breadcrumbs / pagination / tabs */
+.breadcrumb, .woocommerce-breadcrumb, .page-numbers, .nav-links,
+.wc-tabs, .woocommerce-tabs ul.tabs {
+  background: transparent !important;
+  color: var(--lv-muted-fg) !important;
+}
+.page-numbers.current, .wc-tabs li.active a {
+  background: var(--lv-primary) !important;
+  color: var(--lv-primary-fg) !important;
+  border-radius: var(--lv-radius);
+}
+
+/* Search / overlay backgrounds */
+.search-form input, .wp-block-search__input { border: 1px solid var(--lv-border) !important; }
+
+/* WooCommerce messages */
+.woocommerce-message, .woocommerce-info, .woocommerce-error {
+  background: var(--lv-accent) !important;
+  color: var(--lv-accent-fg) !important;
+  border-left: 4px solid var(--lv-primary) !important;
+}
+
+/* Admin bar offset — leave as is */
+
+/* =========================================================================
+   v1.6.81 — Single Product page (`.ps-*` components) light-mode readability
+   Parent's single-product.css was authored for a dark theme; force readable
+   colors on every card / pill / price-box / tier so text is never dark-on-dark.
+   ========================================================================= */
+.ps-page,
+.ps-page * { color: var(--lv-fg); }
+
+.ps-page,
+.ps-section,
+.ps-section--alt,
+.ps-benefits,
+.ps-subnav {
+  background: var(--lv-bg) !important;
+  color: var(--lv-fg) !important;
+}
+.ps-section--alt { background: var(--lv-muted) !important; }
+.ps-subnav {
+  background: color-mix(in oklab, var(--lv-bg) 92%, transparent) !important;
+  border-bottom: 1px solid var(--lv-border) !important;
+}
+.ps-subnav a { color: var(--lv-muted-fg) !important; }
+.ps-subnav a:hover { background: var(--lv-muted) !important; color: var(--lv-fg) !important; }
+
+/* Cards: problem / feature / tier / step / pill / price-box / cd */
+.ps-problem, .ps-feature, .ps-tier, .ps-step,
+.ps-pill, .ps-cd, .ps-float, .ps-benefit__icon, .ps-hero__caption {
+  background: var(--lv-card) !important;
+  color: var(--lv-fg) !important;
+  border-color: var(--lv-border) !important;
+}
+.ps-problem p, .ps-feature p, .ps-tier li, .ps-step p,
+.ps-cd strong, .ps-cd span { color: var(--lv-fg) !important; }
+.ps-muted, .ps-cd span, .ps-hero__desc, .ps-head p { color: var(--lv-muted-fg) !important; }
+
+/* Price box */
+.ps-price-box {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--lv-primary) 10%, var(--lv-card)), var(--lv-card)) !important;
+  border: 1px solid color-mix(in oklab, var(--lv-primary) 35%, transparent) !important;
+  color: var(--lv-fg) !important;
+}
+.ps-price-main {
+  background: var(--lv-gradient-brand);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent !important;
+}
+
+/* Discount + success pill — readable green on light */
+.ps-discount,
+.ps-pill--success {
+  background: oklch(0.94 0.06 155) !important;
+  color: oklch(0.32 0.14 155) !important;
+  border: 1px solid oklch(0.78 0.12 155) !important;
+}
+.ps-check {
+  background: oklch(0.92 0.08 155) !important;
+  color: oklch(0.32 0.14 155) !important;
+}
+
+/* Primary / danger pills + eyebrows */
+.ps-pill--primary {
+  background: var(--lv-accent) !important;
+  color: var(--lv-accent-fg) !important;
+  border-color: color-mix(in oklab, var(--lv-primary) 35%, transparent) !important;
+}
+.ps-eyebrow {
+  background: var(--lv-accent) !important;
+  color: var(--lv-accent-fg) !important;
+}
+.ps-eyebrow--danger {
+  background: oklch(0.95 0.05 27) !important;
+  color: oklch(0.45 0.20 27) !important;
+}
+.ps-problem { border-left: 3px solid var(--lv-destructive) !important; }
+.ps-problem span { color: var(--lv-destructive) !important; }
+.ps-feature { border-left: 3px solid oklch(0.62 0.16 155) !important; }
+
+/* Tier popular */
+.ps-tier--popular {
+  border-color: var(--lv-primary) !important;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--lv-primary) 10%, var(--lv-card)), var(--lv-card)) !important;
+}
+.ps-tier__price strong { color: var(--lv-fg) !important; }
+.ps-tier__price s { color: var(--lv-muted-fg) !important; }
+
+/* Hero title gradient text on light */
+.ps-hero__title {
+  background: linear-gradient(135deg, var(--lv-fg), color-mix(in oklab, var(--lv-primary) 70%, var(--lv-fg))) !important;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent !important;
+}
+
+/* Buttons inside .ps-cta — ghost variant */
+.ps-btn--ghost {
+  background: var(--lv-card) !important;
+  color: var(--lv-fg) !important;
+  border: 1px solid var(--lv-border) !important;
+}
+.ps-btn--ghost:hover { background: var(--lv-muted) !important; border-color: var(--lv-primary) !important; }
+
+/* Hero image surface */
+.ps-hero__img { background: var(--lv-card) !important; border: 1px solid var(--lv-border) !important; }

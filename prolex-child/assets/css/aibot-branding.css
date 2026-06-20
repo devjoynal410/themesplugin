@@ -1,0 +1,40 @@
+/* EPBD AI Bot — brand logo on launcher + human handoff button */
+#tp-aibot-fab .tp-aibot-fab__logo{
+  width:64% !important; height:64% !important;
+  object-fit:contain; border-radius:50%;
+  background:#fff; padding:6%;
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+.epbd-handoff{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin:8px 12px 0; padding:11px 14px;
+  font-weight:700; font-size:14px; line-height:1.2;
+  color:#fff; background:linear-gradient(135deg,#25D366 0%,#128C7E 100%);
+  border:0; border-radius:12px; cursor:pointer;
+  box-shadow:0 6px 14px rgba(37,211,102,.30);
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  text-decoration:none;
+}
+.epbd-handoff:hover{ transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 10px 20px rgba(37,211,102,.38); }
+.epbd-handoff:active{ transform:translateY(0); }
+.epbd-handoff svg{ width:18px; height:18px; flex:0 0 18px; }
+.epbd-handoff .epbd-handoff__dot{
+  width:8px; height:8px; border-radius:50%; background:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.7);
+  animation:epbdPulse 1.6s ease-out infinite;
+}
+@keyframes epbdPulse{
+  0%{ box-shadow:0 0 0 0 rgba(255,255,255,.7); }
+  70%{ box-shadow:0 0 0 8px rgba(255,255,255,0); }
+  100%{ box-shadow:0 0 0 0 rgba(255,255,255,0); }
+}
+
+/* Markdown links rendered inside bot bubbles */
+#tp-aibot-msgs a{ color:#0d6efd; text-decoration:underline; word-break:break-word; }
+#tp-aibot-msgs a:hover{ color:#0a58ca; }
+
+/* Handoff label spacing */
+.epbd-handoff__label{ white-space:normal; }
+@media (max-width:380px){
+  .epbd-handoff{ font-size:13px; padding:10px 12px; }
+}

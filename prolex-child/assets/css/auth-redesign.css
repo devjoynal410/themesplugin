@@ -1,0 +1,362 @@
+/*
+ * Auth Pages Redesign — v1.6.71
+ * Targets: WooCommerce my-account (login + register + lost-password) when logged-out
+ * Approach: pure CSS + small markup hooks. No template overrides.
+ */
+
+/* === Page wrapper: split-screen layout === */
+.epbd-auth-page {
+  min-height: calc(100vh - 64px);
+  background:
+    radial-gradient(ellipse 80% 50% at 85% 0%, oklch(0.96 0.04 41 / 0.55), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 5% 100%, oklch(0.92 0.06 250 / 0.35), transparent 65%),
+    oklch(0.985 0.003 265);
+  padding: clamp(20px, 4vw, 56px) clamp(14px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.epbd-auth-shell {
+  width: 100%;
+  max-width: 1080px;
+  background: var(--lv-card);
+  border: 1px solid var(--lv-border);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px 0 oklch(0 0 0 / 0.04),
+    0 30px 80px -30px oklch(0 0 0 / 0.18);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+}
+
+@media (max-width: 900px) {
+  .epbd-auth-shell { grid-template-columns: 1fr; }
+}
+
+/* === Left: brand hero panel === */
+.epbd-auth-hero {
+  position: relative;
+  padding: clamp(28px, 4vw, 48px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse 120% 60% at 0% 0%, oklch(0.75 0.20 50 / 0.6), transparent 60%),
+    linear-gradient(155deg, oklch(0.30 0.10 28) 0%, oklch(0.22 0.08 20) 100%);
+  overflow: hidden;
+}
+.epbd-auth-hero::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M0 .5H60M.5 0V60' stroke='%23ffffff10' stroke-width='1'/></svg>");
+  opacity: .45;
+  pointer-events: none;
+}
+.epbd-auth-hero > * { position: relative; z-index: 1; }
+
+.epbd-auth-hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 18px;
+}
+.epbd-auth-hero__brand i {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  background: var(--lv-gradient-brand);
+  border-radius: 10px;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: var(--lv-shadow-glow);
+}
+.epbd-auth-hero__title {
+  margin: 38px 0 12px;
+  font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.epbd-auth-hero__title span {
+  background: linear-gradient(90deg, oklch(0.88 0.14 60), oklch(0.82 0.18 35));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.epbd-auth-hero__sub {
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: oklch(0.95 0.01 60 / 0.78);
+  margin-bottom: 28px;
+}
+.epbd-auth-hero__list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.epbd-auth-hero__list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+}
+.epbd-auth-hero__list svg {
+  flex: 0 0 22px;
+  width: 22px; height: 22px;
+  margin-top: 1px;
+  color: oklch(0.85 0.16 55);
+}
+.epbd-auth-hero__list strong { display:block; font-weight:700; color:#fff; margin-bottom: 2px; }
+.epbd-auth-hero__list span { color: oklch(0.95 0.01 60 / 0.72); font-size: 13px; line-height: 1.5; }
+
+.epbd-auth-hero__trust {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff18;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 12px;
+  color: oklch(0.95 0.01 60 / 0.65);
+  flex-wrap: wrap;
+}
+.epbd-auth-hero__trust b { color:#fff; font-size: 20px; font-weight: 800; }
+
+/* === Right: form panel === */
+.woocommerce-account.epbd-auth-page .woocommerce {
+  padding: clamp(28px, 4vw, 48px) clamp(22px, 3.5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--lv-card);
+}
+
+/* Hide the boilerplate page title/breadcrumb when redesign is active */
+.epbd-auth-page .page-title,
+.epbd-auth-page .woocommerce-breadcrumb,
+.epbd-auth-page > .container-fluid > h1 { display:none !important; }
+
+/* Two-column login+register → make single column, switchable via WooCommerce styles */
+.epbd-auth-page .u-columns,
+.epbd-auth-page .u-column1,
+.epbd-auth-page .u-column2,
+.epbd-auth-page .col2-set { width:100% !important; float:none !important; max-width:none !important; }
+.epbd-auth-page .u-columns { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+/* Tabs at top of form panel */
+.epbd-auth-tabs {
+  display: inline-flex;
+  background: var(--lv-muted);
+  border: 1px solid var(--lv-border);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 22px;
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+}
+.epbd-auth-tabs a {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lv-muted-fg);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all .15s ease;
+}
+.epbd-auth-tabs a.is-active {
+  background: #fff;
+  color: var(--lv-fg);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.08);
+}
+.epbd-auth-tabs a:hover:not(.is-active) { color: var(--lv-fg); }
+
+.epbd-auth-form-heading {
+  font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--lv-fg);
+  margin: 0 0 6px;
+}
+.epbd-auth-form-heading + p {
+  color: var(--lv-muted-fg);
+  font-size: 14px;
+  margin: 0 0 22px;
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+}
+
+/* WooCommerce form override */
+.epbd-auth-page form.woocommerce-form-login,
+.epbd-auth-page form.woocommerce-form-register,
+.epbd-auth-page form.woocommerce-ResetPassword,
+.epbd-auth-page form.lost_reset_password {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.epbd-auth-page .form-row,
+.epbd-auth-page .woocommerce-form-row {
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  width: 100% !important;
+  float: none !important;
+}
+.epbd-auth-page .form-row label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lv-muted-fg);
+  margin-bottom: 6px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.epbd-auth-page .form-row label .required { color: var(--lv-destructive); margin-left: 2px; }
+
+.epbd-auth-page .woocommerce-Input,
+.epbd-auth-page .input-text,
+.epbd-auth-page input[type="text"],
+.epbd-auth-page input[type="email"],
+.epbd-auth-page input[type="password"] {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 0 14px !important;
+  font-size: 15px !important;
+  font-family: 'Hind Siliguri', system-ui, sans-serif !important;
+  color: var(--lv-fg) !important;
+  background: #fff !important;
+  border: 1.5px solid var(--lv-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transition: border-color .15s ease, box-shadow .15s ease !important;
+}
+.epbd-auth-page .woocommerce-Input:focus,
+.epbd-auth-page .input-text:focus {
+  outline: none !important;
+  border-color: var(--lv-primary) !important;
+  box-shadow: 0 0 0 4px oklch(0.70 0.19 41 / 0.15) !important;
+}
+
+/* Password show toggle (WooCommerce default) */
+.epbd-auth-page .password-input,
+.epbd-auth-page .woocommerce-password-strength { width: 100%; }
+.epbd-auth-page .show-password-input {
+  top: 12px !important;
+  right: 12px !important;
+  color: var(--lv-muted-fg);
+}
+
+/* Remember + lost password row */
+.epbd-auth-page .woocommerce-form-login__rememberme,
+.epbd-auth-page .woocommerce-form__label-for-checkbox {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--lv-muted-fg);
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+  margin: 0 !important;
+}
+.epbd-auth-page .woocommerce-form-login__rememberme input[type="checkbox"] {
+  width: 16px; height: 16px; accent-color: oklch(0.70 0.19 41);
+}
+.epbd-auth-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -4px 0 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.epbd-auth-meta a.lost-password,
+.epbd-auth-page .lost_password a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lv-primary);
+  text-decoration: none;
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+}
+.epbd-auth-meta a:hover { text-decoration: underline; }
+
+/* Submit button */
+.epbd-auth-page .woocommerce-form-login__submit,
+.epbd-auth-page .woocommerce-form-register__submit,
+.epbd-auth-page .woocommerce-Button,
+.epbd-auth-page button[type="submit"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100% !important;
+  height: 50px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: var(--lv-gradient-brand) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif !important;
+  box-shadow: var(--lv-shadow-glow) !important;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .15s ease, filter .15s ease !important;
+  margin-top: 6px !important;
+  text-transform: none !important;
+}
+.epbd-auth-page button[type="submit"]:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.epbd-auth-page button[type="submit"]:active { transform: translateY(0); }
+
+/* Privacy / register sub-text */
+.epbd-auth-page .woocommerce-privacy-policy-text {
+  font-size: 12px;
+  color: var(--lv-muted-fg);
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+  line-height: 1.55;
+  margin: 12px 0 6px;
+}
+
+/* Divider + alt-flow link below the form */
+.epbd-auth-alt {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--lv-muted-fg);
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+}
+.epbd-auth-alt a {
+  color: var(--lv-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.epbd-auth-alt a:hover { text-decoration: underline; }
+
+/* WP-error / success messages */
+.epbd-auth-page .woocommerce-error,
+.epbd-auth-page .woocommerce-message,
+.epbd-auth-page .woocommerce-info {
+  border-radius: 12px !important;
+  border: 1px solid var(--lv-border) !important;
+  background: oklch(0.97 0.02 50) !important;
+  padding: 12px 14px !important;
+  font-size: 13px !important;
+  color: var(--lv-fg) !important;
+  font-family: 'Hind Siliguri', system-ui, sans-serif !important;
+  list-style: none !important;
+  margin: 0 0 18px !important;
+}
+.epbd-auth-page .woocommerce-error::before { display:none !important; }
+.epbd-auth-page .woocommerce-error li { padding-left: 0 !important; }
+.epbd-auth-page .woocommerce-error {
+  border-color: oklch(0.85 0.10 27) !important;
+  background: oklch(0.98 0.02 27) !important;
+  color: oklch(0.42 0.18 27) !important;
+}

@@ -1,0 +1,148 @@
+/**
+ * Checkout page brand alignment (v1.6.132)
+ * Fixes the /checkout/ page so all blocks share the same warm brand background
+ * as the rest of the site (#fff7f0 → #fff), replacing the leftover indigo /
+ * sky-blue / pale-mint accents with #FF6A00 brand orange.
+ */
+
+/* ---------- page surface ---------- */
+.pp-checkoutpage{
+    background:linear-gradient(180deg,#fff7f0 0,#ffffff 280px) !important;
+    min-height:60vh;
+}
+body.woocommerce-checkout,
+body.page-template-page-checkout{
+    background:#fff7f0;
+}
+
+/* ---------- heading area ---------- */
+.pp-checkoutpage h1{
+    color:#0a0a0a;
+    font-size:clamp(28px,4vw,40px);
+    font-weight:800;
+    letter-spacing:-.02em;
+    margin:0 0 6px;
+    line-height:1.15;
+}
+.pp-checkoutpage h1:empty::before{content:"চেকআউট";}
+.pp-checkoutpage .ph-head__eyebrow{
+    display:inline-block;
+    color:#FF6A00 !important;
+    background:rgba(255,106,0,.10) !important;
+    border:1px solid rgba(255,106,0,.28) !important;
+    padding:5px 12px;border-radius:999px;font-weight:700;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    margin:0 0 10px;
+}
+.pp-checkoutpage__sub{color:#52525b;font-size:14px;margin:0;}
+
+/* ---------- coupon notice ---------- */
+.pp-checkoutpage .woocommerce-info,
+.pp-checkoutpage .woocommerce-form-coupon-toggle .woocommerce-info{
+    background:#fff7f0;
+    border:1px solid rgba(255,106,0,.25);
+    color:#7a4a1e;
+    border-radius:14px;
+    padding:14px 18px;
+    box-shadow:none;
+}
+.pp-checkoutpage .woocommerce-info::before{color:#FF6A00 !important;}
+.pp-checkoutpage .woocommerce-info a,
+.pp-checkoutpage .woocommerce-info .showcoupon{
+    color:#FF6A00 !important;
+    font-weight:700;
+    text-decoration:none;
+    border-bottom:1px dashed rgba(255,106,0,.45);
+}
+.pp-checkoutpage .woocommerce-info a:hover,
+.pp-checkoutpage .woocommerce-info .showcoupon:hover{
+    color:#d35400 !important;border-bottom-color:#d35400;
+}
+
+/* ---------- coupon form ---------- */
+.pp-checkoutpage .checkout_coupon{
+    background:#fff;
+    border:1px solid #f1d9bf;
+    border-radius:14px;
+    padding:18px 18px 10px;
+    margin-top:12px;
+    box-shadow:0 4px 14px -8px rgba(255,106,0,.18);
+}
+.pp-checkoutpage .checkout_coupon .input-text{
+    width:100%;
+    background:#fff;color:#0a0a0a;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:10px 14px;font-size:14.5px;
+}
+.pp-checkoutpage .checkout_coupon .input-text:focus{
+    outline:none;border-color:#FF6A00;box-shadow:0 0 0 3px rgba(255,106,0,.18);
+}
+.pp-checkoutpage .checkout_coupon .button{
+    background:#FF6A00;color:#fff;border:0;
+    border-radius:10px;padding:10px 18px;
+    font-weight:700;font-size:14px;cursor:pointer;
+    transition:filter .15s,transform .1s;
+}
+.pp-checkoutpage .checkout_coupon .button:hover{filter:brightness(1.08);}
+.pp-checkoutpage .checkout_coupon .button:active{transform:scale(.97);}
+
+/* ---------- free-shipping / bonus progress strip ---------- */
+.prolex-fc-inline-progress,
+.prolex-fc-inline-progress .prolex-fc-ship{
+    background:#fff7f0 !important;
+    border:1px solid rgba(255,106,0,.20) !important;
+    border-radius:14px !important;
+}
+.prolex-fc-ship__msg{color:#7a4a1e !important;font-weight:600;}
+.prolex-fc-ship__bar{
+    background:rgba(255,106,0,.15) !important;
+    border-radius:999px;overflow:hidden;
+}
+.prolex-fc-ship__bar > span,
+.prolex-fc-ship__bar [data-fc-ship-fill]{
+    background:linear-gradient(90deg,#FF6A00,#FF8A33) !important;
+}
+
+/* ---------- empty-cart fallback (inline white-on-white text) ---------- */
+.pp-checkoutpage [style*="rgba(255,255,255,.5)"],
+.pp-checkoutpage [style*="rgba(255, 255, 255, .5)"],
+.pp-checkoutpage [style*="rgba(255, 255, 255, 0.5)"]{
+    color:#52525b !important;
+}
+.pp-checkoutpage [style*="text-align:center"][style*="padding"]{
+    background:#fff;
+    border:1px solid #f1d9bf;
+    border-radius:16px;
+    box-shadow:0 6px 20px -12px rgba(255,106,0,.25);
+    margin-top:8px;
+}
+
+/* ---------- specificity boost: beat pt-cart-checkout plugin ---------- */
+body .pp-checkoutpage .woocommerce-info,
+body .pp-checkoutpage .woocommerce-form-coupon-toggle .woocommerce-info{
+    color:#7a4a1e !important;
+}
+body .pp-checkoutpage .woocommerce-info a,
+body .pp-checkoutpage .woocommerce-info .showcoupon,
+body .pp-checkoutpage .woocommerce-form-coupon-toggle .woocommerce-info a{
+    color:#FF6A00 !important;
+}
+body .pp-checkoutpage .woocommerce-info a:hover,
+body .pp-checkoutpage .woocommerce-info .showcoupon:hover,
+body .pp-checkoutpage .woocommerce-form-coupon-toggle .woocommerce-info a:hover{
+    color:#d35400 !important;
+}
+
+/* coupon-toggle wrapper itself (pt-cart sets pale-blue) */
+body .pp-checkoutpage .woocommerce-form-coupon-toggle{
+    background:#fff7f0 !important;
+    border:1px solid rgba(255,106,0,.22) !important;
+    border-radius:14px;
+    padding:14px 18px !important;
+}
+body .pp-checkoutpage .woocommerce-form-coupon-toggle .woocommerce-info{
+    background:transparent !important;
+    border:0 !important;
+    padding:0 !important;
+}

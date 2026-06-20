@@ -1,0 +1,104 @@
+/* EPBD FAB stack v1.7.42 — guarantee no overlap between AI chat-bot,
+ * floating cart, and any 3rd-party editor/scroll-top/WhatsApp pill.
+ * Also: when chat panel is open in ANY state, cart auto-hides reliably.
+ *
+ * Spacing math (mobile): aibot 60px @ bottom:16  -> top edge = 76
+ *   cart should sit at bottom >= 76 + 16(gap) + cart-height(≈52) margin = 104+
+ * Spacing math (desktop): aibot 60px @ bottom:24 -> top edge = 84
+ *   cart should sit at bottom >= 84 + 16(gap) + cart margin ≈ 116
+ */
+
+/* --- Desktop / tablet (≥ 641px) --- */
+@media (min-width: 641px) {
+  html body #tp-aibot-fab{ bottom: 24px !important; right: 24px !important; z-index: 9998 !important; }
+  html body .prolex-fc-fab,
+  html body .prolex-fc-fab.prolex-fc-fab--bottom-right{
+    bottom: 120px !important; right: 24px !important; z-index: 9997 !important;
+  }
+  html body .ehc-scroll-top, html body #ehc-scroll-top,
+  html body .epbd-scroll-top, html body #epbd-scroll-top,
+  html body .elementor-editor-preview-bar,
+  html body .wa-float-btn, html body .whatsapp-float, html body .floating-whatsapp{
+    bottom: 196px !important; right: 24px !important; z-index: 9996 !important;
+  }
+}
+
+/* --- Mobile (≤ 640px) --- */
+@media (max-width: 640px) {
+  html body #tp-aibot-fab{ bottom: 16px !important; right: 16px !important; z-index: 9998 !important; }
+  html body .prolex-fc-fab,
+  html body .prolex-fc-fab.prolex-fc-fab--bottom-right{
+    bottom: 104px !important; right: 16px !important; z-index: 9997 !important;
+  }
+  html body .ehc-scroll-top, html body #ehc-scroll-top,
+  html body .epbd-scroll-top, html body #epbd-scroll-top,
+  html body .wa-float-btn, html body .whatsapp-float, html body .floating-whatsapp{
+    bottom: 172px !important; right: 16px !important; z-index: 9996 !important;
+  }
+}
+
+/* Subtle drop shadow on every FAB for clearer separation */
+#tp-aibot-fab, .prolex-fc-fab{
+  box-shadow: 0 10px 24px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08) !important;
+}
+
+/* ===== Chat-panel-open => cart auto-hide (every state) ===== */
+body:has(#tp-aibot-panel.is-open) .prolex-fc-fab,
+body:has(#tp-aibot-panel.open) .prolex-fc-fab,
+body:has(#tp-aibot-panel.active) .prolex-fc-fab,
+body:has(#tp-aibot-panel[aria-hidden="false"]) .prolex-fc-fab,
+body:has(#tp-aibot-panel[data-open="1"]) .prolex-fc-fab,
+body:has(#tp-aibot-panel[data-state="open"]) .prolex-fc-fab,
+body.tp-aibot-open .prolex-fc-fab,
+body.tp-aibot-open .prolex-fc-fab.prolex-fc-fab--bottom-right{
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(8px) scale(.96) !important;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s !important;
+}
+
+/* ===== Keyboard focus-visible rings — WCAG 2.4.7 / 1.4.11 ===== */
+#tp-aibot-fab:focus-visible,
+.prolex-fc-fab:focus-visible,
+#tp-aibot-panel button:focus-visible,
+#tp-aibot-panel [role="button"]:focus-visible,
+#tp-aibot-panel a:focus-visible,
+#tp-aibot-panel input:focus-visible,
+#tp-aibot-panel textarea:focus-visible{
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px #0b1220, 0 0 0 7px #ffffff !important;
+}
+#tp-aibot-fab:focus:not(:focus-visible),
+.prolex-fc-fab:focus:not(:focus-visible){
+  outline: none !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08) !important;
+}
+
+/* ───── v1.7.52 — Mobile CTA collision yield ─────
+   When aibot-cta-collision.js detects an in-content CTA overlapping
+   the FAB on mobile, body gets `.epbd-aibot-fab-yield` and the FAB
+   slides up + dims so the content button becomes tappable. */
+@media (max-width: 640px){
+  html body.epbd-aibot-fab-yield #tp-aibot-fab{
+    transform: translateY(-78px) scale(.94) !important;
+    opacity: .55 !important;
+    transition: transform .22s cubic-bezier(.2,.7,.2,1),
+                opacity .22s ease !important;
+  }
+}
+/* Restore transition on exit */
+@media (max-width: 640px){
+  html body:not(.epbd-aibot-fab-yield) #tp-aibot-fab{
+    transition: transform .22s cubic-bezier(.2,.7,.2,1),
+                opacity .22s ease !important;
+  }
+}
+
+/* Always reserve safe bottom padding on mobile so no content CTA gets
+   permanently parked behind the FAB at end-of-page. */
+@media (max-width: 640px){
+  body{ padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px) !important; }
+  body:has(#tp-aibot-fab){ padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; }
+}

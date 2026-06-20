@@ -1,0 +1,69 @@
+# ==========================================================================
+# Prolex — Recommended Apache hardening
+# Append this block to your SITE ROOT .htaccess (NOT inside the theme).
+# ==========================================================================
+
+# 1) Block direct access to sensitive files
+<FilesMatch "^(wp-config\.php|xmlrpc\.php|readme\.html|license\.txt|\.htaccess|\.htpasswd|wp-config-sample\.php)$">
+    Require all denied
+</FilesMatch>
+
+# 2) Disable directory browsing
+Options -Indexes
+
+# 3) Block PHP execution inside uploads
+<Directory "wp-content/uploads">
+    <FilesMatch "\.(php|phtml|php\d+)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+
+# 4) Protect wp-login.php with basic rate-friendly header (combine with theme throttle)
+<Files wp-login.php>
+    # Optional: limit by IP
+    # Require ip 1.2.3.4
+</Files>
+
+# 5) Disable XML-RPC at server level
+<Files xmlrpc.php>
+    Require all denied
+</Files>
+
+# 6) Block author enumeration query string
+RewriteEngine On
+RewriteCond %{QUERY_STRING} (^|&)author=\d [NC]
+RewriteRule .* - [F]
+
+# 7) Block common exploit patterns
+RewriteCond %{QUERY_STRING} (base64_encode|<script|union.*select|onload=) [NC,OR]
+RewriteCond %{QUERY_STRING} (\.\./|%2e%2e%2f) [NC]
+RewriteRule .* - [F]
+
+# ==========================================================================
+# v1.3.0 additions
+# ==========================================================================
+
+# 8) Block PHP execution in wp-content and wp-includes (defense in depth)
+<Directory "wp-content">
+    <FilesMatch "\.(phtml|php\d+)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Directory "wp-includes">
+    <FilesMatch "\.(php|phtml|php\d+)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+
+# 9) Block access to debug.log and any .log files
+<FilesMatch "\.(log|sql|sql\.gz|bak|swp|orig)$">
+    Require all denied
+</FilesMatch>
+
+# 10) Disable HTTP TRACE method
+RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|DEBUG) [NC]
+RewriteRule .* - [F]
+
+# 11) Block bad bots / scanners by User-Agent
+RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|fimap|nessus|whatweb|Openvas|masscan|zgrab|jaascois) [NC]
+RewriteRule .* - [F,L]
